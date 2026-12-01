@@ -1,0 +1,863 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b3170;
+      font-family: Inter, sans-serif;
+      color: #f4f7fb;
+    }
+    #w-cam {
+      position: absolute;
+      inset: 0;
+      --z: 1;
+      --blur: 0;
+    }
+    #w-zoom {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      transform: scale(min(var(--z), 8));
+      filter: blur(calc(var(--blur) * 1px));
+    }
+    #w-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 5000px;
+      perspective-origin: 50% 50%;
+    }
+    #w-rig {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      --s: 0.44;
+      --rx: 56;
+      --rz: -34;
+      --cx: 0;
+      --cy: 0;
+      --cz: 0;
+      --ox: 240;
+      --oy: 70;
+      --lc: 0;
+      --uc: 0;
+      --lp: 0;
+      --upp: 0;
+      --lr: 0;
+      --ur: 0;
+      --bx: -200;
+      --by: 240;
+      --bz: 1100;
+      transform: translate(calc(var(--ox) * 1px), calc(var(--oy) * 1px)) scale(var(--s))
+        rotateX(calc(var(--rx) * 1deg)) rotateZ(calc(var(--rz) * 1deg))
+        translate3d(calc(var(--cx) * -1px), calc(var(--cy) * -1px), calc(var(--cz) * -1px));
+    }
+    #w-rig > div {
+      position: absolute;
+    }
+
+    /* floor + court */
+    .w-floor {
+      left: -5000px;
+      top: -4000px;
+      width: 10000px;
+      height: 8000px;
+      background-color: #0b3170;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 3px, transparent 3px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 3px, transparent 3px);
+      background-size: 400px 400px;
+      background-position: -2px -2px;
+    }
+    .w-court {
+      left: -1200px;
+      top: -600px;
+      width: 2400px;
+      height: 1200px;
+      background: #1b62cf;
+      box-shadow: 0 0 0 70px #134a9e;
+      border: 6px solid rgba(255, 255, 255, 0.92);
+      transform: translateZ(1px);
+    }
+    .w-line {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateZ(2px);
+    }
+    .w-svc-a {
+      left: -840px;
+      top: -600px;
+      width: 6px;
+      height: 1200px;
+    }
+    .w-svc-b {
+      left: 828px;
+      top: -600px;
+      width: 6px;
+      height: 1200px;
+    }
+    .w-mid {
+      left: -834px;
+      top: -3px;
+      width: 1668px;
+      height: 6px;
+    }
+    .w-net {
+      left: -600px;
+      top: -112px;
+      width: 1200px;
+      height: 112px;
+      transform-origin: 50% 100%;
+      transform: rotateZ(90deg) rotateX(-90deg);
+      border-top: 10px solid #f4f7fb;
+      border-left: 10px solid #030a18;
+      border-right: 10px solid #030a18;
+      background-color: rgba(3, 10, 24, 0.25);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(3, 10, 24, 0.75) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(0deg, rgba(3, 10, 24, 0.75) 0 2px, transparent 2px 16px);
+    }
+    .w-wall {
+      height: 300px;
+      transform-origin: 50% 100%;
+      border-top: 6px solid rgba(244, 247, 251, 0.7);
+      background-color: rgba(205, 228, 255, 0.13);
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(244, 247, 251, 0.45) 0 5px,
+        transparent 5px 200px
+      );
+    }
+    .w-wall-end {
+      left: 600px;
+      top: -300px;
+      width: 1200px;
+      transform: rotateZ(90deg) rotateX(-90deg);
+    }
+    .w-wall-side {
+      left: -1200px;
+      top: -900px;
+      width: 2400px;
+      transform: rotateX(-90deg);
+    }
+    .w-shadow {
+      background: radial-gradient(closest-side, rgba(2, 8, 24, 0.6), rgba(2, 8, 24, 0));
+      transform: translateZ(3px);
+    }
+
+    /* objects */
+    .w-obj {
+      transform-style: preserve-3d;
+    }
+    #w-card {
+      left: -1060px;
+      top: -339px;
+      width: 600px;
+      height: 378px;
+      transform: translateZ(calc(5px + var(--uc) * 1px)) rotateZ(calc(var(--lc) * var(--rz) * -1deg))
+        rotateX(calc(var(--lc) * var(--rx) * -1deg));
+    }
+    #w-sh-card {
+      left: -1110px;
+      top: -300px;
+      width: 700px;
+      height: 300px;
+      opacity: calc(var(--lc) * 0.9);
+    }
+    #w-flip {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .w-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+    .w-front {
+      background: linear-gradient(135deg, #2a7af0, #1656b8 55%, #0e3a7a);
+      color: #f4f7fb;
+    }
+    .w-front-lines {
+      position: absolute;
+      inset: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      background: linear-gradient(
+        90deg,
+        transparent calc(50% - 1.5px),
+        rgba(255, 255, 255, 0.4) calc(50% - 1.5px),
+        rgba(255, 255, 255, 0.4) calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      );
+    }
+    .w-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 65%
+      );
+    }
+    .w-face > .w-row,
+    .w-face > .w-holder,
+    .w-face > ul,
+    .w-face > .w-club {
+      position: relative;
+    }
+    .w-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .w-club {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .w-season {
+      background: #d9f24a;
+      color: #030a18;
+      font-weight: 700;
+      font-size: 21px;
+      padding: 7px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .w-holder {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    .w-holder b {
+      display: block;
+      font-size: 40px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 4px;
+    }
+    .w-back {
+      background: #f4f7fb;
+      color: #030a18;
+      transform: rotateY(180deg);
+    }
+    .w-back .w-club {
+      font-size: 27px;
+      color: #0e3a7a;
+    }
+    .w-back ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .w-back li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .w-back .w-row {
+      align-items: flex-end;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    #w-phone {
+      left: 110px;
+      top: -360px;
+      width: 380px;
+      height: 780px;
+      transform: translateZ(calc(5px + var(--upp) * 1px)) rotateZ(calc(var(--lp) * var(--rz) * -1deg))
+        rotateX(calc(var(--lp) * var(--rx) * -1deg));
+    }
+    #w-sh-phone {
+      left: 60px;
+      top: -260px;
+      width: 480px;
+      height: 580px;
+      opacity: calc(var(--lp) * 0.9);
+    }
+    .ph-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 58px;
+      background: #0a0f1a;
+      padding: 12px;
+      box-shadow: inset 0 0 0 3px #2a3346;
+    }
+    .ph-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 47px;
+      overflow: hidden;
+      background: #efeae2;
+      display: flex;
+      flex-direction: column;
+      color: #111b21;
+    }
+    .ph-status {
+      height: 40px;
+      background: #008069;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 12px 30px 0;
+    }
+    .ph-head {
+      background: #008069;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px 14px;
+    }
+    .ph-av {
+      width: 50px;
+      height: 50px;
+      flex: none;
+    }
+    .ph-head b {
+      display: block;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+    .ph-head small {
+      display: block;
+      font-size: 15px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .ph-chat {
+      flex: 1;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ph-day {
+      align-self: center;
+      background: #fff;
+      color: #54656f;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+    .msg {
+      max-width: 290px;
+      padding: 8px 12px 6px;
+      border-radius: 14px;
+      font-size: 21px;
+      line-height: 1.3;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+    }
+    .msg b {
+      display: block;
+      font-size: 16px;
+    }
+    .msg i {
+      display: block;
+      text-align: right;
+      font-style: normal;
+      font-size: 13px;
+      color: #667781;
+    }
+    .msg.in {
+      align-self: flex-start;
+      background: #fff;
+      border-top-left-radius: 4px;
+      transform-origin: 0% 0%;
+    }
+    .msg.out {
+      align-self: flex-end;
+      background: #d9fdd3;
+      border-top-right-radius: 4px;
+      transform-origin: 100% 0%;
+    }
+    .ph-input {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px 22px;
+    }
+    .ph-input span {
+      flex: 1;
+      background: #fff;
+      border-radius: 24px;
+      padding: 12px 18px;
+      font-size: 18px;
+      color: #8696a0;
+    }
+    .ph-input i {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #00a884;
+    }
+
+    #w-resa {
+      left: 580px;
+      top: -225px;
+      width: 600px;
+      height: 430px;
+      transform: translateZ(calc(5px + var(--ur) * 1px)) rotateZ(calc(var(--lr) * var(--rz) * -1deg))
+        rotateX(calc(var(--lr) * var(--rx) * -1deg));
+    }
+    #w-sh-resa {
+      left: 530px;
+      top: -180px;
+      width: 700px;
+      height: 340px;
+      opacity: calc(var(--lr) * 0.9);
+    }
+    .rs-panel {
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      background: #071c3d;
+      box-shadow: inset 0 0 0 2px rgba(244, 247, 251, 0.18);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rs-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(244, 247, 251, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(244, 247, 251, 0.14);
+    }
+    .rs-num {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #d9f24a;
+      color: #d9f24a;
+      display: grid;
+      place-items: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 24px;
+    }
+    .rs-txt b {
+      display: block;
+      font-size: 25px;
+      line-height: 1.3;
+    }
+    .rs-txt span {
+      display: block;
+      font-size: 20px;
+      color: #b4c2da;
+      margin-top: 2px;
+    }
+    .rs-txt em {
+      display: inline-block;
+      font-style: normal;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 2px dashed rgba(217, 242, 74, 0.7);
+      color: #d9f24a;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    #w-ball {
+      left: -35px;
+      top: -35px;
+      width: 70px;
+      height: 70px;
+      transform: translate3d(
+          calc(var(--bx) * 1px),
+          calc(var(--by) * 1px),
+          calc(var(--bz) * 1px + 36px)
+        )
+        rotateZ(calc(var(--rz) * -1deg)) rotateX(calc(var(--rx) * -1deg));
+    }
+    #w-ball svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #w-bshadow {
+      left: -42px;
+      top: -24px;
+      width: 84px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(2, 8, 24, 0.6), rgba(2, 8, 24, 0));
+      transform: translate3d(calc(var(--bx) * 1px), calc(var(--by) * 1px), 3px);
+      opacity: max(0.1, calc(0.9 - var(--bz) * 0.0012));
+    }
+
+    /* 2D titles */
+    #w-titles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .w-grp {
+      position: absolute;
+      text-shadow: 0 8px 36px rgba(3, 10, 24, 0.55);
+    }
+    .w-k {
+      font-weight: 700;
+      font-size: 30px;
+      color: #d9f24a;
+      margin-bottom: 14px;
+    }
+    .w-t {
+      font-family: "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      font-size: 120px;
+    }
+    .w-t span {
+      display: inline-block;
+    }
+    .w-price {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 76px;
+      color: #d9f24a;
+      margin-top: 34px;
+      line-height: 1;
+    }
+    .w-sub {
+      font-weight: 700;
+      font-size: 38px;
+      margin-top: 18px;
+    }
+    .w-sub em {
+      font-style: normal;
+      color: #d9f24a;
+    }
+    .w-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+      background: #d9f24a;
+      color: #030a18;
+      font-weight: 700;
+      font-size: 32px;
+      padding: 20px 34px;
+      border-radius: 99px;
+      text-shadow: none;
+      box-shadow: 0 18px 40px -12px rgba(3, 10, 24, 0.6);
+    }
+    #w-iris {
+      position: absolute;
+      inset: 0;
+      background: #d9f24a;
+      clip-path: circle(calc(var(--z) * 34px) at 50% 50%);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="world" data-width="1920" data-height="1080">
+    <div id="w-cam">
+      <div id="w-zoom" data-layout-allow-overflow data-layout-ignore>
+        <div id="w-stage">
+          <div id="w-rig">
+            <div class="w-floor"></div>
+            <div class="w-court"></div>
+            <div class="w-line w-svc-a"></div>
+            <div class="w-line w-svc-b"></div>
+            <div class="w-line w-mid"></div>
+            <div class="w-wall w-wall-side"></div>
+            <div class="w-wall w-wall-end"></div>
+            <div class="w-net"></div>
+
+            <div id="w-sh-card" class="w-shadow"></div>
+            <div id="w-sh-phone" class="w-shadow"></div>
+            <div id="w-sh-resa" class="w-shadow"></div>
+            <div id="w-bshadow"></div>
+
+            <!-- Carte membre (design du site) -->
+            <div id="w-card" class="w-obj">
+              <div id="w-flip">
+                <div class="w-face w-front">
+                  <div class="w-front-lines"></div>
+                  <div class="w-row">
+                    <div class="w-club">Les Padelistes<br />de Luminy</div>
+                    <div class="w-season">2026 – 2027</div>
+                  </div>
+                  <div class="w-holder">Carte membre<b>Ton nom ici</b></div>
+                  <div id="w-shine" class="w-shine"></div>
+                </div>
+                <div class="w-face w-back">
+                  <div class="w-club">Avantages membres</div>
+                  <ul>
+                    <li id="w-adv1">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E3A7A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Partie à 7 € en heures creuses
+                    </li>
+                    <li id="w-adv2">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E3A7A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Raquette + balles offertes
+                    </li>
+                    <li id="w-adv3">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E3A7A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Événements et tournois
+                    </li>
+                  </ul>
+                  <div class="w-row">
+                    <span>Dans ton Wallet</span>
+                    <svg width="74" height="74" viewBox="0 0 7 7" shape-rendering="crispEdges"><g fill="#030A18"><rect width="3" height="3" /><rect x="4" width="3" height="3" /><rect y="4" width="3" height="3" /><rect x="4" y="4" width="1" height="1" /><rect x="6" y="5" width="1" height="2" /><rect x="5" y="6" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /></g><g fill="#fff"><rect x="1" y="1" width="1" height="1" /><rect x="5" y="1" width="1" height="1" /><rect x="1" y="5" width="1" height="1" /></g></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Téléphone : groupe WhatsApp -->
+            <div id="w-phone" class="w-obj">
+              <div class="ph-body">
+                <div class="ph-screen">
+                  <div class="ph-status">18:02</div>
+                  <div class="ph-head">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                    <svg class="ph-av" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#D9F24A" /><path d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+                    <div><b>Les Padelistes de Luminy</b><small>Léa, Hugo, Inès, toi</small></div>
+                  </div>
+                  <div class="ph-chat">
+                    <div class="ph-day">Aujourd'hui</div>
+                    <div class="msg in" id="w-m1"><b style="color: #c2410c">Léa</b>Qui est dispo jeudi 18h pour un match ?<i>17:58</i></div>
+                    <div class="msg in" id="w-m2"><b style="color: #7c3aed">Hugo</b>Moi, carrément !<i>17:59</i></div>
+                    <div class="msg in" id="w-m3"><b style="color: #0e7490">Inès</b>Il nous manque un 4e<i>18:01</i></div>
+                    <div class="msg out" id="w-m4">J'arrive !<i>18:02</i></div>
+                  </div>
+                  <div class="ph-input"><span>Message</span><i></i></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panneau réservation (étapes du site) -->
+            <div id="w-resa" class="w-obj">
+              <div class="rs-panel">
+                <div class="rs-row" id="w-r1">
+                  <span class="rs-num" id="w-n1">1</span>
+                  <div class="rs-txt"><b>Ouvre l'application Tennis Academy de Luminy</b></div>
+                </div>
+                <div class="rs-row" id="w-r2">
+                  <span class="rs-num" id="w-n2">2</span>
+                  <div class="rs-txt"><b>Va dans l'onglet Padel</b><span>Tu y vois tous les terrains disponibles.</span></div>
+                </div>
+                <div class="rs-row" id="w-r3">
+                  <span class="rs-num" id="w-n3">3</span>
+                  <div class="rs-txt"><b>Pour réserver, envoie un message par mail</b><em>Adresse mail bientôt disponible</em></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- La balle (logo du site) -->
+            <div id="w-ball">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.4" fill="#D9F24A" /><path id="w-seam" d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="w-titles">
+        <div id="w-g-hook" class="w-grp clip" data-start="0" data-duration="3.0" data-track-index="1" style="left: 120px; top: 150px">
+          <div class="w-k" id="w-hook-k">Association étudiante · Campus de Luminy</div>
+          <div class="w-t" style="font-size: 132px">
+            <span class="w-hw">Viens</span> <span class="w-hw">essayer</span><br /><span class="w-hw">le</span> <span class="w-hw">padel</span>
+          </div>
+        </div>
+
+        <div id="w-g-card" class="w-grp clip" data-start="3.95" data-duration="4.95" data-track-index="1" style="left: 130px; top: 290px; width: 820px">
+          <div class="w-t"><span class="w-cw">Ta</span> <span class="w-cw">carte</span><br /><span class="w-cw">membre</span></div>
+          <div class="w-price" id="w-price">12 € l'année</div>
+          <div class="w-sub" id="w-early">8 € pour les 20 premiers</div>
+        </div>
+
+        <div id="w-g-wa" class="w-grp clip" data-start="9.8" data-duration="5.8" data-track-index="1" style="left: 900px; top: 300px; width: 900px">
+          <div class="w-t" id="w-wa-t" style="font-size: 112px">Trouve des<br />partenaires</div>
+          <div class="w-sub" id="w-wa-sub">Rejoins notre groupe WhatsApp</div>
+          <div class="w-btn" id="w-wa-btn">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#030A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z" /></svg>Rejoindre le groupe WhatsApp
+          </div>
+        </div>
+
+        <div id="w-g-resa" class="w-grp clip" data-start="16.5" data-duration="5.5" data-track-index="1" style="left: 130px; top: 340px; width: 820px">
+          <div class="w-t"><span class="w-rw">Réserve</span><br /><span class="w-rw">ton</span> <span class="w-rw">terrain</span></div>
+          <div class="w-sub" id="w-resa-sub">Ta partie à <em>7 €</em> en heures creuses</div>
+        </div>
+
+        <div id="w-g-end" class="w-grp clip" data-start="22.65" data-duration="2.65" data-track-index="1" style="left: 120px; top: 110px">
+          <div class="w-t" style="font-size: 124px">
+            <span class="w-ew">On</span> <span class="w-ew">se</span> <span class="w-ew">voit</span> <span class="w-ew">sur</span><br /><span class="w-ew">le</span> <span class="w-ew">terrain</span> <span class="w-ew">?</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="w-iris" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const started = {};
+
+      // Tween a group of CSS variables through keyframes [time, values, ease]
+      function keys(sel, group, list) {
+        for (let i = 1; i < list.length; i++) {
+          const [t0, v0] = list[i - 1];
+          const [t1, v1, ease] = list[i];
+          if (Object.keys(v1).every((k) => v0[k] === v1[k])) continue;
+          const ir = !started[group];
+          started[group] = true;
+          tl.fromTo(sel, { ...v0 }, { ...v1, duration: t1 - t0, ease: ease || "none", immediateRender: ir }, t0);
+        }
+      }
+
+      // ---- Camera ----
+      const C = (s, rz, cx, cy, cz, ox, oy) => ({
+        "--s": s, "--rx": 56, "--rz": rz, "--cx": cx, "--cy": cy, "--cz": cz, "--ox": ox, "--oy": oy,
+      });
+      const wideA = C(0.44, -34, 0, 0, 0, 240, 70);
+      const wideB = C(0.47, -42, 0, 0, 0, 240, 70);
+      const card = C(1.05, -42, -760, -150, 190, 400, 20);
+      const cardB = C(1.05, -51, -760, -150, 190, 400, 20);
+      const phone = C(1.15, -30, 300, 30, 360, -440, 0);
+      const phoneB = C(1.15, -20, 300, 30, 360, -440, 0);
+      const resa = C(1.1, -38, 880, -10, 210, 400, 10);
+      const resaB = C(1.1, -47, 880, -10, 210, 400, 10);
+      const wideC = C(0.52, -26, 60, 0, 0, 220, 190);
+      const wideD = C(0.54, -33, 60, 0, 0, 220, 190);
+      const ballC = C(1.0, -38, -180, 120, 416, 0, 0);
+      keys("#w-rig", "cam", [
+        [0, wideA],
+        [3.0, wideB, "power1.inOut"],
+        [3.9, card, "power2.inOut"],
+        [8.9, cardB, "sine.inOut"],
+        [9.8, phone, "power2.inOut"],
+        [15.6, phoneB, "sine.inOut"],
+        [16.5, resa, "power2.inOut"],
+        [22.0, resaB, "sine.inOut"],
+        [23.0, wideC, "power2.inOut"],
+        [25.25, wideD, "sine.inOut"],
+        [25.75, ballC, "power2.inOut"],
+      ]);
+
+      // Motion blur on each flight
+      const B = (v) => ({ "--blur": v });
+      const blurKeys = [[0, B(0)]];
+      [[3.0, 3.9], [8.9, 9.8], [15.6, 16.5], [22.0, 23.0]].forEach(([a, b]) => {
+        blurKeys.push([a, B(0)], [(a + b) / 2, B(4), "power2.in"], [b, B(0), "power2.out"]);
+      });
+      blurKeys.push([25.6, B(0)], [26.1, B(3), "power2.in"]);
+      keys("#w-cam", "blur", blurKeys);
+
+      // Dive into the ball
+      keys("#w-cam", "zoom", [[0, { "--z": 1 }], [25.65, { "--z": 1 }], [26.12, { "--z": 40 }, "power3.in"]]);
+      tl.fromTo("#w-iris", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 25.79);
+      tl.fromTo("#w-seam", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, 25.8);
+
+      // ---- Objects stand up / lie down ----
+      function lift(lk, uk, h, list) {
+        keys("#w-rig", lk, list.map(([t, v, e]) => [t, { ["--" + lk]: v }, e]));
+        keys("#w-rig", uk, list.map(([t, v, e]) => [t, { ["--" + uk]: v * h }, e]));
+      }
+      lift("lc", "uc", 190, [[0, 0], [3.1, 0], [3.9, 1, "power2.inOut"], [8.9, 1], [9.6, 0, "power2.inOut"], [22.0, 0], [22.8, 1, "power2.inOut"]]);
+      lift("lp", "upp", 360, [[0, 0], [9.1, 0], [9.8, 1, "power2.inOut"], [15.6, 1], [16.3, 0, "power2.inOut"], [22.1, 0], [22.9, 1, "power2.inOut"]]);
+      lift("lr", "ur", 210, [[0, 0], [15.8, 0], [16.5, 1, "power2.inOut"]]);
+
+      // ---- Ball: drops, bounces, hops from object to object ----
+      const P = (x, y) => ({ "--bx": x, "--by": y });
+      keys("#w-rig", "bxy", [
+        [0, P(-200, 240)],
+        [3.0, P(-200, 240)],
+        [3.9, P(-380, 160), "power1.inOut"],
+        [8.9, P(-380, 160)],
+        [9.8, P(40, 420), "power1.inOut"],
+        [15.6, P(40, 420)],
+        [16.5, P(560, 330), "power1.inOut"],
+        [22.0, P(560, 330)],
+        [23.0, P(-180, 120), "power1.inOut"],
+      ]);
+      const Z = (z) => ({ "--bz": z });
+      const zk = [[0, Z(1100)], [0.75, Z(0), "power2.in"], [1.2, Z(220), "power2.out"], [1.65, Z(0), "power2.in"], [1.9, Z(60), "power2.out"], [2.15, Z(0), "power2.in"]];
+      [[3.0, 3.9, 320], [8.9, 9.8, 380], [15.6, 16.5, 320], [22.0, 23.0, 360]].forEach(([a, b, h]) => {
+        const m = (a + b) / 2;
+        zk.push([a, Z(0)], [m, Z(h), "power2.out"], [b, Z(0), "power2.in"], [b + 0.25, Z(50), "power2.out"], [b + 0.5, Z(0), "power2.in"]);
+      });
+      zk.push([25.0, Z(0)], [25.65, Z(380), "power2.out"]);
+      keys("#w-rig", "bz", zk);
+
+      // ---- Card: shine, flip to perks, flip back ----
+      tl.fromTo("#w-shine", { xPercent: -120 }, { xPercent: 120, duration: 0.8, ease: "power2.inOut" }, 3.7);
+      tl.fromTo("#w-flip", { rotationY: 0 }, { rotationY: 180, duration: 0.8, ease: "power3.inOut", immediateRender: true }, 5.4);
+      tl.fromTo("#w-flip", { rotationY: 180 }, { rotationY: 360, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 8.9);
+      ["#w-adv1", "#w-adv2", "#w-adv3"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.1 + i * 0.12);
+      });
+
+      // ---- WhatsApp messages ----
+      ["#w-m1", "#w-m2", "#w-m3", "#w-m4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 10.45 + i * 0.55);
+      });
+
+      // ---- Reservation steps light up ----
+      [1, 2, 3].forEach((n, i) => {
+        const t = 17.0 + i * 0.9;
+        tl.fromTo("#w-r" + n, { opacity: 0.25 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, t);
+        tl.fromTo("#w-n" + n, { backgroundColor: "rgba(217,242,74,0)", color: "#D9F24A", scale: 0.7 },
+          { backgroundColor: "rgba(217,242,74,1)", color: "#030A18", scale: 1, duration: 0.25, ease: "power4.out" }, t);
+      });
+
+      // ---- Titles ----
+      const wordsIn = (sel, t) =>
+        tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, t);
+      const out = (sel, t) =>
+        tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", immediateRender: false }, t);
+
+      // hook
+      tl.fromTo("#w-hook-k", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+      wordsIn(".w-hw", 0.25);
+      out(["#w-hook-k", ".w-hw"], 2.78);
+
+      // carte
+      tl.fromTo(".w-cw", { opacity: 0.15 }, { opacity: 1, duration: 0.16, ease: "power2.out", stagger: 0.09 }, 4.05);
+      tl.fromTo("#w-price", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 4.65);
+      tl.fromTo("#w-early", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 5.1);
+      out([".w-cw", "#w-price", "#w-early"], 8.72);
+
+      // whatsapp
+      tl.fromTo("#w-wa-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 9.85);
+      tl.fromTo("#w-wa-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 10.3);
+      tl.fromTo("#w-wa-btn", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12.6);
+      out(["#w-wa-t", "#w-wa-sub", "#w-wa-btn"], 15.4);
+
+      // reservation
+      wordsIn(".w-rw", 16.55);
+      tl.fromTo("#w-resa-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 19.6);
+      out([".w-rw", "#w-resa-sub"], 21.8);
+
+      // payoff line
+      wordsIn(".w-ew", 22.7);
+      out(".w-ew", 25.1);
+
+      window.__timelines["world"] = tl;
+    })();
+  </script>
+</template>

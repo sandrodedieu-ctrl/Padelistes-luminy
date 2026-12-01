@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #d9f24a;
+      color: #030a18;
+      font-family: Inter, sans-serif;
+    }
+    #e-lock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #e-inner {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 44px;
+      row-gap: 44px;
+      align-items: center;
+    }
+    #e-markbox {
+      position: relative;
+      width: 190px;
+      height: 190px;
+    }
+    #e-mark {
+      position: absolute;
+      inset: 0;
+    }
+    #e-mark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #e-shadow {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: -26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(3, 10, 24, 0.35), rgba(3, 10, 24, 0));
+    }
+    #e-word {
+      font-family: "Archivo Black", sans-serif;
+      text-transform: uppercase;
+      font-size: 104px;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+    #e-word span {
+      display: inline-block;
+    }
+    #e-cta {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #e-handle {
+      background: #030a18;
+      color: #d9f24a;
+      font-weight: 700;
+      font-size: 36px;
+      padding: 18px 32px;
+      border-radius: 99px;
+    }
+    #e-price {
+      font-weight: 700;
+      font-size: 36px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="e-lock">
+      <div id="e-inner">
+        <div id="e-markbox">
+          <div id="e-shadow"></div>
+          <div id="e-mark">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#030A18" /><path d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#D9F24A" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+          </div>
+        </div>
+        <div id="e-word">
+          <span class="e-l">L</span><span class="e-l">e</span><span class="e-l">s</span>&nbsp;<span class="e-l">P</span><span class="e-l">a</span><span class="e-l">d</span><span class="e-l">e</span><span class="e-l">l</span><span class="e-l">i</span><span class="e-l">s</span><span class="e-l">t</span><span class="e-l">e</span><span class="e-l">s</span><br /><span class="e-l">d</span><span class="e-l">e</span>&nbsp;<span class="e-l">L</span><span class="e-l">u</span><span class="e-l">m</span><span class="e-l">i</span><span class="e-l">n</span><span class="e-l">y</span>
+        </div>
+        <div id="e-cta">
+          <div id="e-handle" data-var-text="handle">@les.padelistes.de.luminy</div>
+          <div id="e-price" data-var-text="price">Adhésion 12 € l'année</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the mark drops in and bounces like a ball
+      tl.fromTo("#e-mark", { y: -760, rotation: -160 }, { y: 0, rotation: 0, duration: 0.45, ease: "power2.in" }, 0.05);
+      tl.fromTo("#e-mark", { y: 0 }, { y: -80, duration: 0.2, ease: "power2.out", immediateRender: false }, 0.5);
+      tl.fromTo("#e-mark", { y: -80 }, { y: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 0.7);
+      tl.fromTo("#e-mark", { y: 0 }, { y: -18, duration: 0.1, ease: "power2.out", immediateRender: false }, 0.9);
+      tl.fromTo("#e-mark", { y: -18 }, { y: 0, duration: 0.1, ease: "power2.in", immediateRender: false }, 1.0);
+      tl.fromTo("#e-shadow", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power2.in" }, 0.05);
+      // wordmark letter by letter
+      tl.fromTo(".e-l", { opacity: 0.15, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out", stagger: 0.03 }, 0.45);
+      // call to action
+      tl.fromTo("#e-handle", { clipPath: "inset(0 100% 0 0 round 99px)" }, { clipPath: "inset(0 0% 0 0 round 99px)", duration: 0.4, ease: "power3.out" }, 1.25);
+      tl.fromTo("#e-price", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 1.55);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>
