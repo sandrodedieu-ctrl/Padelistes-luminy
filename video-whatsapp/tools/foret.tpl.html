@@ -1,0 +1,889 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #4f9443;
+      font-family: Inter, sans-serif;
+      color: #f4f7fb;
+    }
+    #f-cam {
+      position: absolute;
+      inset: 0;
+      --z: 1;
+      --blur: 0;
+    }
+    #f-zoom {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      transform: scale(min(var(--z), 8));
+      filter: blur(calc(var(--blur) * 1px));
+    }
+    #f-stage {
+      position: absolute;
+      inset: 0;
+      perspective: 5200px;
+      perspective-origin: 50% 50%;
+    }
+    #f-rig {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      --s: 0.24;
+      --rx: 56;
+      --rz: -16;
+      --cx: 0;
+      --cy: 0;
+      --cz: 0;
+      --ox: 0;
+      --oy: 30;
+      --pz: -420;
+      --bx: -600;
+      --by: 300;
+      --bz: 120;
+      transform: translate(calc(var(--ox) * 1px), calc(var(--oy) * 1px)) scale(var(--s))
+        rotateX(calc(var(--rx) * 1deg)) rotateZ(calc(var(--rz) * 1deg))
+        translate3d(calc(var(--cx) * -1px), calc(var(--cy) * -1px), calc(var(--cz) * -1px));
+    }
+    #f-rig > div {
+      position: absolute;
+    }
+
+    /* ground */
+    .ground {
+      left: -4600px;
+      top: -4000px;
+      width: 9200px;
+      height: 8000px;
+      background: radial-gradient(circle at 50% 50%, #78bb5e 0, #64a952 2000px, #4f9443 3900px);
+      transform: translateZ(-3px);
+    }
+    .path {
+      left: 20px;
+      top: -4000px;
+      width: 170px;
+      height: 3330px;
+      background: #c9a36d;
+      box-shadow: inset 10px 0 0 #b88f5a, inset -10px 0 0 #b88f5a;
+      transform: translateZ(-2px);
+    }
+    .runoff {
+      left: -1290px;
+      top: -690px;
+      width: 2580px;
+      height: 1380px;
+      background: #134a9e;
+    }
+    .court {
+      left: -1200px;
+      top: -600px;
+      width: 2400px;
+      height: 1200px;
+      background: #1b62cf;
+      border: 7px solid rgba(255, 255, 255, 0.94);
+    }
+    .ln {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .ln-a {
+      left: -837px;
+      top: -600px;
+      width: 7px;
+      height: 1200px;
+    }
+    .ln-b {
+      left: 830px;
+      top: -600px;
+      width: 7px;
+      height: 1200px;
+    }
+    .ln-m {
+      left: -834px;
+      top: -3px;
+      width: 1668px;
+      height: 7px;
+    }
+    .lit {
+      left: -1200px;
+      top: -600px;
+      width: 2400px;
+      height: 1200px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 252, 225, 0.3), rgba(255, 252, 225, 0.08) 70%);
+      transform: translateZ(4px);
+      opacity: 0;
+    }
+    .up {
+      transform-origin: 50% 100%;
+    }
+    .net {
+      left: -600px;
+      top: -112px;
+      width: 1200px;
+      height: 112px;
+      transform: rotateZ(90deg) rotateX(-90deg);
+    }
+    .net-in {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 100%;
+      border-top: 10px solid #f4f7fb;
+      border-left: 10px solid #030a18;
+      border-right: 10px solid #030a18;
+      background-color: rgba(3, 10, 24, 0.25);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(3, 10, 24, 0.75) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(0deg, rgba(3, 10, 24, 0.75) 0 2px, transparent 2px 16px);
+    }
+    .wall-in {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 100%;
+      border-top: 6px solid rgba(244, 247, 251, 0.75);
+      background-color: rgba(205, 228, 255, 0.16);
+      background-image: repeating-linear-gradient(90deg, rgba(244, 247, 251, 0.5) 0 5px, transparent 5px 200px);
+    }
+    .wall-end {
+      left: 600px;
+      top: -300px;
+      width: 1200px;
+      height: 300px;
+      transform: rotateZ(90deg) rotateX(-90deg);
+    }
+    .wall-s1 {
+      left: -1200px;
+      top: -900px;
+      width: 1110px;
+      height: 300px;
+      transform: rotateX(-90deg);
+    }
+    .wall-s2 {
+      left: 290px;
+      top: -900px;
+      width: 910px;
+      height: 300px;
+      transform: rotateX(-90deg);
+    }
+
+    /* billboards: bottom-centre on the ground point, always facing the camera */
+    .bb {
+      transform-origin: 50% 100%;
+      transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px), 0)
+        rotateZ(calc(var(--rz) * -1deg)) rotateX(calc(var(--rx) * -1deg));
+    }
+    .bb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .grow {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 100%;
+    }
+    .sh {
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      background: rgba(22, 60, 26, 0.26);
+      transform: translate3d(calc(var(--px) * 1px - 50%), calc(var(--py) * 1px - 50%), -1px) rotate(28deg);
+    }
+    .pole {
+      left: -30px;
+      top: -760px;
+      width: 60px;
+      height: 760px;
+    }
+    .pl {
+      left: -60px;
+      top: -270px;
+      width: 120px;
+      height: 270px;
+    }
+    .pl-in {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 100%;
+    }
+    .pl-sh {
+      left: -70px;
+      top: -24px;
+      width: 140px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(3, 10, 24, 0.28);
+      transform: translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px), 2px);
+    }
+
+    /* giant phone: centre pivot so the camera can look straight at it */
+    #f-phone {
+      left: -650px;
+      top: 1050px;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      transform: translate3d(0, 0, calc(var(--pz) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-phone-body {
+      position: absolute;
+      left: -200px;
+      top: -410px;
+      width: 400px;
+      height: 820px;
+      border-radius: 60px;
+      background: #0a0f1a;
+      padding: 13px;
+      box-shadow: inset 0 0 0 3px #2a3346;
+    }
+    .scr {
+      position: absolute;
+      z-index: 0;
+      inset: 13px;
+      border-radius: 48px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #111b21;
+    }
+    #f-list {
+      background: #fff;
+    }
+    .wa-top {
+      padding: 46px 26px 10px;
+      font-size: 40px;
+      font-weight: 700;
+      color: #008069;
+    }
+    .wa-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 4px 20px 12px;
+    }
+    .wa-tabs span {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 99px;
+      background: #f0f2f5;
+      color: #54656f;
+    }
+    .wa-tabs span:first-child {
+      background: #d9fdd3;
+      color: #008069;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 20px;
+      position: relative;
+    }
+    .row .av {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      flex: none;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: #fff;
+    }
+    .row .tx {
+      flex: 1;
+      min-width: 0;
+    }
+    .row b {
+      display: block;
+      font-size: 24px;
+    }
+    .row .pv {
+      position: relative;
+      height: 30px;
+      font-size: 21px;
+      color: #667781;
+      margin-top: 2px;
+    }
+    .row .pv span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+    }
+    .row .tm {
+      position: absolute;
+      right: 20px;
+      top: 16px;
+      font-size: 16px;
+      color: #667781;
+    }
+    .badge {
+      position: absolute;
+      right: 22px;
+      top: 44px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    #f-grow-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: #d9f24a;
+    }
+    #f-chat {
+      background: #efeae2;
+    }
+    .ch-head {
+      background: #008069;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 44px 16px 14px;
+    }
+    .ch-head svg.av {
+      width: 54px;
+      height: 54px;
+      flex: none;
+    }
+    .ch-head b {
+      display: block;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    .ch-head small {
+      display: block;
+      font-size: 18px;
+      opacity: 0.85;
+    }
+    .ch-body {
+      flex: 1;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    .msg {
+      max-width: 330px;
+      padding: 10px 14px 7px;
+      border-radius: 15px;
+      font-size: 24px;
+      line-height: 1.3;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+    }
+    .msg b {
+      display: block;
+      font-size: 19px;
+    }
+    .msg i {
+      display: block;
+      text-align: right;
+      font-style: normal;
+      font-size: 13px;
+      color: #667781;
+    }
+    .msg.in {
+      align-self: flex-start;
+      background: #fff;
+      border-top-left-radius: 4px;
+      transform-origin: 0% 0%;
+    }
+    .msg.out {
+      align-self: flex-end;
+      background: #d9fdd3;
+      border-top-right-radius: 4px;
+      transform-origin: 100% 0%;
+    }
+    .ch-input {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px 26px;
+    }
+    .ch-input .field {
+      flex: 1;
+      background: #fff;
+      border-radius: 26px;
+      padding: 13px 18px;
+      font-size: 18px;
+      color: #8696a0;
+      position: relative;
+      height: 50px;
+      overflow: hidden;
+    }
+    .ch-input .field span {
+      position: absolute;
+      left: 18px;
+      top: 13px;
+      white-space: nowrap;
+    }
+    #f-typed {
+      color: #111b21;
+    }
+    .ch-input i {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #00a884;
+      flex: none;
+    }
+
+    /* ball */
+    #f-ball {
+      left: -32px;
+      top: -32px;
+      width: 64px;
+      height: 64px;
+      transform: translate3d(calc(var(--bx) * 1px), calc(var(--by) * 1px), calc(var(--bz) * 1px + 32px))
+        rotateZ(calc(var(--rz) * -1deg)) rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-ball svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #f-bsh {
+      left: -36px;
+      top: -20px;
+      width: 72px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(3, 10, 24, 0.5), rgba(3, 10, 24, 0));
+      transform: translate3d(calc(var(--bx) * 1px), calc(var(--by) * 1px), 3px);
+      opacity: max(0.08, calc(0.85 - var(--bz) * 0.0012));
+    }
+
+    /* 2D titles */
+    #f-titles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .grp {
+      position: absolute;
+      text-shadow: 0 8px 34px rgba(3, 10, 24, 0.5);
+    }
+    .k {
+      font-weight: 700;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .k i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d9f24a;
+      box-shadow: none;
+    }
+    .k-sub {
+      font-weight: 700;
+      font-size: 30px;
+      color: rgba(244, 247, 251, 0.85);
+      margin-top: 6px;
+      margin-left: 30px;
+    }
+    .cnt {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 220px;
+      line-height: 0.9;
+      display: flex;
+      align-items: flex-end;
+    }
+    .cnt .dig {
+      display: inline-block;
+      height: 198px;
+      overflow: hidden;
+    }
+    .cnt .roll {
+      display: flex;
+      flex-direction: column;
+    }
+    .cnt .roll b {
+      display: block;
+      height: 198px;
+      line-height: 198px;
+    }
+    .cnt-l {
+      font-weight: 700;
+      font-size: 40px;
+      margin-top: 10px;
+      text-shadow: 0 2px 14px rgba(3, 10, 24, 0.75);
+    }
+    .lime {
+      color: #d9f24a;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: #d9f24a;
+      color: #030a18;
+      font-weight: 700;
+      font-size: 42px;
+      padding: 26px 44px;
+      border-radius: 99px;
+      text-shadow: none;
+      box-shadow: 0 22px 50px -14px rgba(3, 10, 24, 0.6);
+    }
+    #f-iris {
+      position: absolute;
+      inset: 0;
+      background: #d9f24a;
+      clip-path: circle(calc(var(--z) * 31px) at 50% 50%);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="foret" data-width="1920" data-height="1080">
+    <div id="f-cam">
+      <div id="f-zoom" data-layout-allow-overflow data-layout-ignore>
+        <div id="f-stage">
+          <div id="f-rig">
+            <div class="ground"></div>
+            <div class="path"></div>
+            <div class="runoff" id="f-runoff"></div>
+            <div class="court" id="f-court"></div>
+            <div class="ln ln-a" id="f-lna"></div>
+            <div class="ln ln-b" id="f-lnb"></div>
+            <div class="ln ln-m" id="f-lnm"></div>
+            <div class="lit" id="f-lit"></div>
+            <div class="wall-s1 up"><div class="wall-in"></div></div>
+            <div class="wall-s2 up"><div class="wall-in"></div></div>
+            <div class="wall-end up"><div class="wall-in"></div></div>
+            <div class="net up"><div class="net-in" id="f-netin"></div></div>
+
+            <!-- forest (seeded placement, see build.py) -->
+            {{FOREST}}
+
+            <!-- floodlights -->
+            {{POLES}}
+
+            <!-- players -->
+            <div class="pl-sh" id="f-p1-sh" style="--px: -650; --py: 300"></div>
+            <div class="pl-sh" id="f-p2-sh" style="--px: -650; --py: -300"></div>
+            <div class="pl-sh" id="f-p3-sh" style="--px: 60; --py: -2500"></div>
+            <div class="pl-sh" id="f-p4-sh" style="--px: 160; --py: -2760"></div>
+            <div class="bb pl" id="f-g3" style="--px: 650; --py: 300"><div class="pl-in" id="f-g3-in">{{G3}}</div></div>
+            <div class="bb pl" id="f-g4" style="--px: 650; --py: -300"><div class="pl-in" id="f-g4-in">{{G4}}</div></div>
+            <div class="bb pl" id="f-p1" style="--px: -650; --py: 300"><div class="pl-in" id="f-p1-in">{{P1}}</div></div>
+            <div class="bb pl" id="f-p2" style="--px: -650; --py: -300"><div class="pl-in" id="f-p2-in">{{P2}}</div></div>
+            <div class="bb pl" id="f-p3" style="--px: 60; --py: -2500"><div class="pl-in" id="f-p3-in">{{P3}}</div></div>
+            <div class="bb pl" id="f-p4" style="--px: 160; --py: -2760"><div class="pl-in" id="f-p4-in">{{P4}}</div></div>
+
+            <div id="f-bsh"></div>
+            <div id="f-ball">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.4" fill="#D9F24A" /><path id="f-seam" d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+            </div>
+
+            <!-- giant phone -->
+            <div id="f-phone">
+              <div id="f-phone-body">
+                <div class="scr" id="f-list">
+                  <div class="wa-top">WhatsApp</div>
+                  <div class="wa-tabs"><span>Toutes</span><span>Non lues</span><span>Groupes</span></div>
+                  <div class="row" id="f-r1">
+                    <div class="av" style="background: #5b7cfa">T</div>
+                    <div class="tx"><b>Thomas</b><div class="pv"><span id="f-r1a">Toi : Padel jeudi 18 h ?</span><span id="f-r1b">Pas dispo, désolé</span></div></div>
+                    <div class="tm">17:42</div>
+                    <div class="badge" id="f-r1n">1</div>
+                  </div>
+                  <div class="row" id="f-r2">
+                    <div class="av" style="background: #e0794a">Y</div>
+                    <div class="tx"><b>Yanis</b><div class="pv"><span id="f-r2a">Toi : Padel jeudi 18 h ?</span><span id="f-r2b">Pas dispo…</span></div></div>
+                    <div class="tm">17:43</div>
+                    <div class="badge" id="f-r2n">1</div>
+                  </div>
+                  <div class="row" id="f-r3">
+                    <div id="f-grow-row" style="top: 0; bottom: 0; opacity: 0"></div>
+                    <svg class="av" viewBox="0 0 32 32" style="position: relative"><circle cx="16" cy="16" r="15" fill="#D9F24A" /><path d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+                    <div class="tx" style="position: relative"><b>Les Padelistes de Luminy</b><div class="pv"><span>Inès : Qui joue ce week-end ?</span></div></div>
+                    <div class="tm" style="z-index: 1">17:30</div>
+                  </div>
+                </div>
+                <div class="scr" id="f-chat">
+                  <div class="ch-head">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                    <svg class="av" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#D9F24A" /><path d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+                    <div><b>Les Padelistes de Luminy</b><small>Groupe</small></div>
+                  </div>
+                  <div class="ch-body">
+                    <div class="msg out" id="f-m1">Il nous manque 2 joueurs de notre niveau, jeudi 18 h. Qui est chaud ?<i>17:46</i></div>
+                    <div class="msg in" id="f-m2"><b style="color: #c2410c">Léa</b>Moi ! J'arrive<i>17:46</i></div>
+                    <div class="msg in" id="f-m3"><b style="color: #0e7490">Hugo</b>Moi aussi, même niveau que vous<i>17:47</i></div>
+                  </div>
+                  <div class="ch-input">
+                    <div class="field"><span id="f-ph">Message</span><span id="f-typed">Il nous manque 2 joueurs…</span></div>
+                    <i></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="f-titles">
+        <div id="f-t-time" class="grp clip" data-start="0.6" data-duration="5.0" data-track-index="1" style="left: 120px; top: 110px">
+          <div class="k" id="f-t-time-k"><i></i>Jeudi · 18 h</div>
+          <div class="k-sub" id="f-t-time-s">Campus de Luminy</div>
+        </div>
+
+        <div id="f-t-c1" class="grp clip" data-start="7.15" data-duration="4.0" data-track-index="1" style="left: 130px; top: 330px">
+          <div class="cnt" id="f-c1">2<span style="opacity: 0.45">/4</span></div>
+          <div class="cnt-l" id="f-c1l">joueurs</div>
+        </div>
+
+        <div id="f-t-c2" class="grp clip" data-start="21.0" data-duration="2.2" data-track-index="1" style="left: 130px; top: 330px">
+          <div class="cnt" id="f-c2">
+            <span class="dig"><span class="roll" id="f-roll"><b>2</b><b>3</b><b class="lime">4</b></span></span><span style="opacity: 0.45">/4</span>
+          </div>
+          <div class="cnt-l">joueurs</div>
+        </div>
+
+        <div id="f-t-c3" class="grp clip" data-start="26.7" data-duration="2.9" data-track-index="1" style="left: 130px; top: 120px">
+          <div class="cnt lime" id="f-c3">4/4</div>
+        </div>
+
+        <div id="f-t-cta" class="grp clip" data-start="30.55" data-duration="2.45" data-track-index="1" style="left: 120px; top: 130px">
+          <div class="btn" id="f-btn">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#030A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z" /></svg>Rejoindre le groupe WhatsApp
+          </div>
+        </div>
+      </div>
+
+      <div id="f-iris" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const started = {};
+      function keys(sel, group, list) {
+        for (let i = 1; i < list.length; i++) {
+          const [t0, v0] = list[i - 1];
+          const [t1, v1, ease] = list[i];
+          if (Object.keys(v1).every((k) => v0[k] === v1[k])) continue;
+          const ir = !started[group];
+          started[group] = true;
+          tl.fromTo(sel, { ...v0 }, { ...v1, duration: t1 - t0, ease: ease || "none", immediateRender: ir }, t0);
+        }
+      }
+      const once = (sel, from, to, t) => tl.fromTo(sel, from, { ...to }, t);
+      const later = (sel, from, to, t) => tl.fromTo(sel, from, { ...to, immediateRender: false }, t);
+
+      // ================= CAMERA =================
+      const C = (s, rz, cx, cy, cz, ox, oy) => ({ "--s": s, "--rx": 56, "--rz": rz, "--cx": cx, "--cy": cy, "--cz": cz, "--ox": ox, "--oy": oy });
+      const PH = (s, rz) => C(s, rz, -650, 1050, 360, 330, 0);
+      keys("#f-rig", "cam", [
+        [0, C(0.24, -16, 0, 0, 0, 0, 30)],
+        [5.5, C(0.5, -36, -120, 0, 0, 120, 60), "power2.inOut"],
+        [6.35, C(1.3, -40, 650, 0, 130, 330, 60), "power2.inOut"],
+        [9.5, C(1.3, -46, 650, 0, 130, 330, 60), "sine.inOut"],
+        [10.3, C(0.82, -40, 0, 0, 120, 160, 80), "power2.inOut"],
+        [11.2, C(0.82, -43, 0, 0, 120, 160, 80), "sine.inOut"],
+        [12.1, PH(1.02, -40), "power2.inOut"],
+        [16.95, PH(1.02, -42), "sine.inOut"],
+        [17.3, PH(1.14, -42), "expo.out"],
+        [23.0, PH(1.14, -45), "sine.inOut"],
+        [24.0, C(0.5, -28, 250, -900, 0, 0, 40), "power2.inOut"],
+        [26.2, C(0.54, -31, 300, -450, 0, 0, 40), "sine.inOut"],
+        [26.9, C(0.6, -34, 0, 0, 0, 0, 100), "power2.inOut"],
+        [32.6, C(0.68, -52, 0, 0, 0, 0, 100), "sine.inOut"],
+        [33.2, C(1.0, -55, 200, -100, 932, 0, 0), "power2.inOut"],
+      ]);
+      // motion blur on the flights
+      const B = (v) => ({ "--blur": v });
+      const bk = [[0, B(0)]];
+      [[5.5, 6.35], [11.2, 12.1], [23.0, 24.0], [26.2, 26.9]].forEach(([a, b]) => bk.push([a, B(0)], [(a + b) / 2, B(3.5), "power2.in"], [b, B(0), "power2.out"]));
+      bk.push([33.0, B(0)], [33.6, B(3), "power2.in"]);
+      keys("#f-cam", "blur", bk);
+      // dive into the ball
+      keys("#f-cam", "zoom", [[0, { "--z": 1 }], [33.1, { "--z": 1 }], [33.6, { "--z": 40 }, "power3.in"]]);
+      once("#f-iris", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 33.22);
+      once("#f-seam", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, 33.22);
+
+      // ================= THE WORLD BUILDS =================
+      // trees spring up in a wave from the far edge in toward the clearing
+      document.querySelectorAll("#f-rig .grow[data-d]").forEach((el) => {
+        const d = +el.dataset.d;
+        const t = 1.3 - (d - 1700) / 1200;
+        if (t < 0.05) return; // the outer forest is already there at frame 0
+        const sh = el.parentElement.previousElementSibling;
+        if (sh && sh.classList.contains("sh")) once(sh, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, t);
+        once(el, { scaleY: 0.05, scaleX: 0.6 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: "back.out(1.7)" }, t);
+      });
+      once("#f-court", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.3);
+      once("#f-runoff", { scale: 0.2, opacity: 0, z: -1 }, { scale: 1, opacity: 1, z: -1, duration: 0.7, ease: "expo.out" }, 0.38);
+      once("#f-lna", { scaleY: 0, z: 2 }, { scaleY: 1, z: 2, duration: 0.45, ease: "power3.out" }, 1.0);
+      once("#f-lnb", { scaleY: 0, z: 2 }, { scaleY: 1, z: 2, duration: 0.45, ease: "power3.out" }, 1.1);
+      once("#f-lnm", { scaleX: 0, z: 2 }, { scaleX: 1, z: 2, duration: 0.5, ease: "power3.out" }, 1.25);
+      once("#f-netin", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "back.out(2)" }, 1.6);
+      once(".wall-in", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "power3.out", stagger: 0.08 }, 1.8);
+      once(".pole-in", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "back.out(1.4)", stagger: 0.07 }, 2.1);
+      once(".lamp-on", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+      // ================= PLAYERS =================
+      const so = (id) => ({ svgOrigin: id });
+      // P1 and P2 drop in and land with a squash, then jump on "on est chauds"
+      [["#f-p1", 3.35], ["#f-p2", 3.6]].forEach(([p, t]) => {
+        once(p + "-in", { y: -900, scaleY: 1.15, opacity: 0 }, { y: 0, scaleY: 1.15, opacity: 1, duration: 0.42, ease: "power2.in" }, t);
+        later(p + "-in", { scaleY: 1.15 }, { scaleY: 0.82, duration: 0.07, ease: "power2.out" }, t + 0.42);
+        later(p + "-in", { scaleY: 0.82 }, { scaleY: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, t + 0.49);
+        once(p + "-sh", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.in" }, t);
+      });
+      [["#f-p1", 4.95], ["#f-p2", 5.05]].forEach(([p, t]) => {
+        later(p + "-in", { y: 0, scaleY: 1 }, { y: 0, scaleY: 0.86, duration: 0.1, ease: "power2.out" }, t);
+        later(p + "-in", { y: 0, scaleY: 0.86 }, { y: -90, scaleY: 1.08, duration: 0.22, ease: "power2.out" }, t + 0.1);
+        later(p + "-in", { y: -90, scaleY: 1.08 }, { y: 0, scaleY: 1, duration: 0.22, ease: "power2.in" }, t + 0.32);
+      });
+      once("#p1-armR", { rotation: 0, ...so("89 116") }, { rotation: -130, duration: 0.22, ease: "power3.out", ...so("89 116") }, 5.0);
+      later("#p1-armR", { rotation: -130 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 5.5);
+      once("#p2-armR", { rotation: 0, ...so("89 116") }, { rotation: -110, duration: 0.22, ease: "power3.out", ...so("89 116") }, 5.1);
+      later("#p2-armR", { rotation: -110 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 5.6);
+
+      // level meters appear on "de notre niveau"
+      once(["#p1-meter", "#p2-meter", "#g3-meter", "#g4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", stagger: 0.12 }, 9.7);
+      once(["#p3-meter", "#p4-meter"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+
+      // ghosts: the two missing players
+      once("#f-g3-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.2);
+      once("#f-g4-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.5);
+      later(["#f-g3-in", "#f-g4-in"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 26.35);
+
+      // P1 pulls out the phone, then slumps on the two refusals
+      later("#p1-armR", { rotation: 0 }, { rotation: -60, duration: 0.3, ease: "power2.out", ...so("89 116") }, 11.7);
+      later("#f-p1-in", { scaleY: 1 }, { scaleY: 0.92, duration: 0.25, ease: "power2.out" }, 13.95);
+      later("#f-p1-in", { scaleY: 0.92 }, { scaleY: 0.86, duration: 0.25, ease: "power2.out" }, 15.45);
+      once("#p1-mouth", { attr: { d: "M53 92 Q61 99 69 92" } }, { attr: { d: "M53 96 Q61 89 69 96" }, duration: 0.15 }, 13.95);
+      // relief on "Heureusement"
+      later("#f-p1-in", { scaleY: 0.86 }, { scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 17.06);
+      later("#p1-mouth", { attr: { d: "M53 96 Q61 89 69 96" } }, { attr: { d: "M52 91 Q61 102 70 91" }, duration: 0.15 }, 17.06);
+      later("#p1-armR", { rotation: -60 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 23.2);
+
+      // P3 and P4 walk out of the forest, through the door at the net, to the empty spots
+      const walk = (id, pts) => {
+        keys(id + "," + id + "-sh", id + "w", pts.map(([t, x, y, e]) => [t, { "--px": x, "--py": y }, e]));
+      };
+      walk("#f-p3", [[0, 60, -2500], [23.4, 60, -2500], [25.2, 140, -700, "none"], [26.5, 650, 300, "power1.out"]]);
+      walk("#f-p4", [[0, 160, -2760], [23.55, 160, -2760], [25.35, 200, -720, "none"], [26.55, 650, -300, "power1.out"]]);
+      ["p3", "p4"].forEach((p, i) => {
+        const t0 = 23.4 + i * 0.15;
+        tl.fromTo("#" + p + "-legL", { rotation: -22, ...so("52 194") }, { rotation: 22, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true, ...so("52 194") }, t0);
+        tl.fromTo("#" + p + "-legR", { rotation: 22, ...so("69 194") }, { rotation: -22, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true, ...so("69 194") }, t0);
+        tl.fromTo("#f-" + p + "-in", { y: 0 }, { y: -8, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true }, t0);
+      });
+      // they come out of the trees
+      once(["#f-p3-in", "#f-p4-in", "#f-p3-sh", "#f-p4-sh"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 23.35);
+      // their level matches ours on "même niveau"
+      once(["#p3-meter", "#p4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 24.5);
+      [".p3-dot", ".p4-dot"].forEach((d, i) => {
+        document.querySelectorAll(d).forEach((el, k) => {
+          if (k < 3) tl.fromTo(el, { attr: { fill: "rgba(217,242,74,0)" } }, { attr: { fill: "#D9F24A" }, duration: 0.12, ease: "none" }, 24.64 + i * 0.12 + k * 0.08);
+        });
+      });
+      // rackets up on "même envie"
+      once("#p3-armR", { rotation: 0, ...so("89 116") }, { rotation: -140, duration: 0.22, ease: "power3.out", ...so("89 116") }, 25.46);
+      later("#p3-armR", { rotation: -140 }, { rotation: 0, duration: 0.35, ease: "power2.inOut", ...so("89 116") }, 26.0);
+      once("#p4-armR", { rotation: 0, ...so("89 116") }, { rotation: -140, duration: 0.22, ease: "power3.out", ...so("89 116") }, 25.56);
+      later("#p4-armR", { rotation: -140 }, { rotation: 0, duration: 0.35, ease: "power2.inOut", ...so("89 116") }, 26.1);
+
+      // ================= FLOODLIGHTS ON =================
+      later(".lamp-on", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", stagger: 0.05 }, 26.74);
+      once("#f-lit", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 26.76);
+
+      // ================= THE PHONE =================
+      keys("#f-rig", "phone", [[0, { "--pz": -420 }], [11.65, { "--pz": -420 }], [12.25, { "--pz": 360 }, "back.out(1.3)"], [23.1, { "--pz": 360 }], [23.7, { "--pz": -420 }, "power2.in"]]);
+      once(["#f-r1b", "#f-r2b"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      once(["#f-r1n", "#f-r2n"], { scale: 0 }, { scale: 0, duration: 0.01 }, 0);
+      // the two refusals
+      [["1", 13.9], ["2", 15.43]].forEach(([n, t]) => {
+        later("#f-r" + n + "a", { opacity: 1 }, { opacity: 0, duration: 0.1 }, t);
+        later("#f-r" + n + "b", { opacity: 0 }, { opacity: 1, duration: 0.12 }, t);
+        later("#f-r" + n + "n", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2.5)" }, t);
+        once("#f-r" + n, { backgroundColor: "rgba(255,90,90,0)" }, { backgroundColor: "rgba(255,90,90,0.14)", duration: 0.12 }, t);
+      });
+      // "Heureusement": the group row lights up and opens into the chat
+      once("#f-grow-row", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 17.06);
+      once("#f-chat", { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 0 }, { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 0, duration: 0.01 }, 0);
+      later("#f-chat", { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0% round 48px)", opacity: 1, duration: 0.45, ease: "power3.inOut" }, 17.55);
+      // typing the message, then sending it
+      once("#f-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(12)" }, 19.95);
+      once("#f-ph", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 19.95);
+      later("#f-typed", { opacity: 1 }, { opacity: 0, duration: 0.06 }, 20.5);
+      later("#f-ph", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 20.56);
+      once("#f-m1", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 20.5);
+      once("#f-m2", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 21.95);
+      once("#f-m3", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 22.6);
+
+      // ================= RALLY =================
+      // hits land one frame before the racket sounds (rally.mp3 placed at 28.0)
+      const H = [
+        [28.62, -600, 300, 130, "p1"],
+        [29.18, 600, 300, 100, "p3"],
+        [29.76, -600, -300, 100, "p2"],
+        [30.25, 600, -300, 100, "p4"],
+        [30.8, -600, 300, 100, "p1"],
+        [31.33, 600, 300, 100, "p3"],
+        [31.9, -600, -300, 100, "p2"],
+      ];
+      const P = (x, y) => ({ "--bx": x, "--by": y });
+      const Z = (z) => ({ "--bz": z });
+      // before the serve the ball sits in P1's hand; a couple of bounces on "on est chauds"
+      const xy = [[0, P(-600, 300)]];
+      const zk = [[0, Z(120)], [4.95, Z(120)], [5.15, Z(0), "power2.in"], [5.35, Z(120), "power2.out"], [5.55, Z(0), "power2.in"], [5.75, Z(120), "power2.out"], [28.25, Z(120)], [28.45, Z(260), "power2.out"], [28.62, Z(130), "power2.in"]];
+      for (let i = 0; i < H.length - 1; i++) {
+        const [t0, x0, y0] = H[i];
+        const [t1, x1, y1, z1] = H[i + 1];
+        const tb = t0 + (t1 - t0) * 0.72;
+        const xb = x0 + (x1 - x0) * 0.72, yb = y0 + (y1 - y0) * 0.72;
+        xy.push([t0, P(x0, y0)], [tb, P(xb, yb), "none"], [t1, P(x1, y1), "none"]);
+        zk.push([t0 + (tb - t0) * 0.45, Z(250), "power2.out"], [tb, Z(0), "power2.in"], [t1, Z(z1), "power2.out"]);
+      }
+      // the last shot is a lob that the camera dives into
+      xy.push([33.2, P(200, -100), "power1.out"]);
+      zk.push([33.2, Z(900), "power2.out"]);
+      keys("#f-rig", "bxy", xy);
+      keys("#f-rig", "bz", zk);
+      H.forEach(([t, , , , p]) => {
+        later("#" + p + "-armR", { rotation: 0 }, { rotation: -100, duration: 0.12, ease: "power3.out", ...so("89 116") }, t - 0.1);
+        later("#" + p + "-armR", { rotation: -100 }, { rotation: 0, duration: 0.3, ease: "power2.inOut", ...so("89 116") }, t + 0.05);
+      });
+
+      // ================= TITLES =================
+      const blurIn = (sel, t, d) => once(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d || 0.18, ease: "power2.out" }, t);
+      const blurOut = (sel, t) => later(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
+      blurIn("#f-t-time-k", 0.65);
+      blurIn("#f-t-time-s", 0.9);
+      blurOut(["#f-t-time-k", "#f-t-time-s"], 5.35);
+      once("#f-c1", { opacity: 0, scale: 0.7, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 7.2);
+      blurIn("#f-c1l", 7.4);
+      blurOut(["#f-c1", "#f-c1l"], 10.9);
+      blurIn("#f-c2", 21.05, 0.15);
+      once("#f-roll", { yPercent: 0 }, { yPercent: -33.333, duration: 0.18, ease: "power3.out" }, 21.95);
+      later("#f-roll", { yPercent: -33.333 }, { yPercent: -66.666, duration: 0.18, ease: "power3.out" }, 22.6);
+      blurOut("#f-c2", 23.0);
+      once("#f-c3", { opacity: 0, scale: 1.4, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }, 26.76);
+      blurOut("#f-c3", 29.4);
+      once("#f-btn", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 30.72);
+      blurOut("#f-btn", 32.8);
+
+      window.__timelines["foret"] = tl;
+    })();
+  </script>
+</template>
