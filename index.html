@@ -116,7 +116,7 @@ button{font:inherit;color:inherit}
 .steps .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ball);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-stretch:125%;font-weight:900}
 .steps b{display:block;font-weight:600;line-height:1.35}
 .steps span.s{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-.mail{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;border-radius:99px;border:1px dashed rgba(217,242,74,.6);color:var(--ball);font-size:13px;font-weight:600}
+.mail{text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;border-radius:99px;border:1px dashed rgba(217,242,74,.6);color:var(--ball);font-size:13px;font-weight:600}
 .mail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ball);animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 
@@ -312,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       <ol class="steps pe" id="steps">
         <li><span class="num" aria-hidden="true">1</span><div><b>Ouvre l'application Tennis Academy de Luminy</b></div></li>
         <li><span class="num" aria-hidden="true">2</span><div><b>Va dans l'onglet Padel</b><span class="s">Tu y vois tous les terrains disponibles.</span></div></li>
-        <li><span class="num" aria-hidden="true">3</span><div><b>Pour réserver, envoie un message par mail</b><span class="mail">Adresse mail bientôt disponible</span></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><b>Pour réserver, envoie un message au</b><a class="mail" href="sms:+33682692356">+33 6 82 69 23 56</a></div></li>
       </ol>
     </div>
 
