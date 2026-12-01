@@ -11,7 +11,9 @@ def ok(x, y):
         return False
     if -350 < x < 550 and y < -650:  # path corridor (far side)
         return False
-    if -1300 < x < 0 and 600 < y < 1700:  # phone spot
+    if -1700 < x < 0 and 600 < y < 1700:  # phone + member card spot
+        return False
+    if 1300 < x < 2500 and -1100 < y < 1200:  # app icon + booking form spot
         return False
     if y > 900 and abs(x) < 1700:  # keep the near side open toward the camera
         return False
@@ -43,7 +45,9 @@ while len(bushes) < 14:
         continue
     if -350 < x < 550 and y < -650:
         continue
-    if -1300 < x < 0 and 600 < y < 1700:
+    if -1700 < x < 0 and 600 < y < 1700:
+        continue
+    if 1300 < x < 2500 and -1100 < y < 1200:
         continue
     bushes.append((round(x), round(y), round(rng.uniform(90, 150))))
 

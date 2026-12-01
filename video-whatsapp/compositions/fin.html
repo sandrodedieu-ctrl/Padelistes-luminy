@@ -64,18 +64,18 @@
       // the mountain ridge draws itself
       tl.fromTo("#e-mount", { clipPath: "inset(0% 100% 67.5% 0%)" }, { clipPath: "inset(0% 0% 67.5% 0%)", duration: 0.5, ease: "power2.inOut" }, 0.0);
       // the name lands as the voice says it ("Les Padelistes de Luminy")
-      tl.fromTo("#e-line1", { clipPath: "inset(39.3% 100% 44.1% 0%)" }, { clipPath: "inset(39.3% 0% 44.1% 0%)", duration: 0.45, ease: "power3.out" }, 0.43);
-      tl.fromTo("#e-line2", { clipPath: "inset(56.6% 100% 0% 0%)" }, { clipPath: "inset(56.6% 22.7% 0% 0%)", duration: 0.5, ease: "power3.out" }, 0.98);
+      tl.fromTo("#e-line1", { clipPath: "inset(39.3% 100% 44.1% 0%)" }, { clipPath: "inset(39.3% 0% 44.1% 0%)", duration: 0.45, ease: "power3.out" }, 0.2);
+      tl.fromTo("#e-line2", { clipPath: "inset(56.6% 100% 0% 0%)" }, { clipPath: "inset(56.6% 22.7% 0% 0%)", duration: 0.5, ease: "power3.out" }, 0.7);
       // the racket swings into place
       tl.fromTo(
         "#e-racket",
         { clipPath: "inset(58% 0% 0% 77.5%)", rotation: -75, opacity: 0, transformOrigin: "79.9% 98.2%" },
         { clipPath: "inset(58% 0% 0% 77.5%)", rotation: 0, opacity: 1, duration: 0.42, ease: "back.out(2.2)", transformOrigin: "79.9% 98.2%" },
-        1.45,
+        1.15,
       );
       // call to action on "On se voit sur le terrain"
-      tl.fromTo("#e-handle", { clipPath: "inset(0 100% 0 0 round 99px)" }, { clipPath: "inset(0 0% 0 0 round 99px)", duration: 0.4, ease: "power3.out" }, 2.27);
-      tl.fromTo("#e-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.55);
+      tl.fromTo("#e-handle", { clipPath: "inset(0 100% 0 0 round 99px)" }, { clipPath: "inset(0 0% 0 0 round 99px)", duration: 0.4, ease: "power3.out" }, 1.9);
+      tl.fromTo("#e-sub", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.2);
       window.__timelines["fin"] = tl;
     })();
   </script>

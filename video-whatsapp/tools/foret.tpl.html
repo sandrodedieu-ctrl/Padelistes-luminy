@@ -43,6 +43,9 @@
       --ox: 0;
       --oy: 30;
       --pz: -420;
+      --kz: -320;
+      --az: -420;
+      --fz: -520;
       --bx: -600;
       --by: 300;
       --bz: 120;
@@ -466,6 +469,302 @@
       opacity: max(0.08, calc(0.85 - var(--bz) * 0.0012));
     }
 
+    /* lock sheet on the group (members only) */
+    #f-lock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: #fff;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -12px 40px rgba(3, 10, 24, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 30px 0;
+      text-align: center;
+      z-index: 2;
+    }
+    #f-lock svg {
+      width: 96px;
+      height: 112px;
+      overflow: visible;
+    }
+    #f-lock b {
+      font-size: 27px;
+      margin-top: 14px;
+    }
+    #f-lock span {
+      font-size: 20px;
+      color: #667781;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    /* member card (the site's design), centre pivot like the phone */
+    .cbb {
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    #f-card {
+      transform: translate3d(-1178px, 979px, calc(var(--kz) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-card-in {
+      position: absolute;
+      left: -300px;
+      top: -189px;
+      width: 600px;
+      height: 378px;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #2a7af0, #1656b8 55%, #0e3a7a);
+      color: #f4f7fb;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 30px 60px -20px rgba(3, 10, 24, 0.55);
+    }
+    .cd-lines {
+      position: absolute;
+      inset: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      background: linear-gradient(90deg, transparent calc(50% - 1.5px), rgba(255, 255, 255, 0.4) calc(50% - 1.5px), rgba(255, 255, 255, 0.4) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+    }
+    .cd-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .cd-club {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .cd-season {
+      background: #d9f24a;
+      color: #030a18;
+      font-weight: 700;
+      font-size: 21px;
+      padding: 7px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .cd-holder {
+      position: relative;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .cd-holder b {
+      display: block;
+      font-size: 40px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 4px;
+    }
+    #f-card-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+    }
+
+    /* the booking app: real App Store icon + free slots */
+    #f-app {
+      transform: translate3d(1650px, -500px, calc(var(--az) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-app-in {
+      position: absolute;
+      left: -420px;
+      top: -240px;
+      width: 840px;
+      height: 480px;
+      display: flex;
+      gap: 44px;
+      align-items: flex-start;
+    }
+    .app-col {
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #f-app-icon {
+      width: 360px;
+      height: 360px;
+      border-radius: 80px;
+      overflow: hidden;
+      background: #fff url("assets/img/app-tennis-padel-luminy.png") center / 100% 100% no-repeat;
+      box-shadow: 0 30px 60px -18px rgba(3, 10, 24, 0.6), inset 0 0 0 2px rgba(3, 10, 24, 0.08);
+    }
+    #f-app-name {
+      margin-top: 22px;
+      font-weight: 700;
+      font-size: 34px;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(3, 10, 24, 0.6);
+      white-space: nowrap;
+    }
+    .slots {
+      width: 436px;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .slots-h {
+      font-weight: 700;
+      font-size: 30px;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(3, 10, 24, 0.6);
+      margin-bottom: 4px;
+    }
+    .slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(3, 10, 24, 0.72);
+      color: #f4f7fb;
+      border-radius: 20px;
+      padding: 18px 24px;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px rgba(244, 247, 251, 0.14);
+    }
+    .slot em {
+      font-style: normal;
+      font-size: 24px;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+    .slot .full {
+      background: rgba(255, 138, 128, 0.18);
+      color: #ff8a80;
+    }
+    .slot .free {
+      background: rgba(217, 242, 74, 0.18);
+      color: #d9f24a;
+    }
+
+    /* the association's Tally booking form, rebuilt from its blocks and theme */
+    #f-form {
+      transform: translate3d(1850px, 520px, calc(var(--fz) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-form-body {
+      position: absolute;
+      left: -230px;
+      top: -440px;
+      width: 460px;
+      height: 880px;
+      border-radius: 62px;
+      background: #0a0f1a;
+      padding: 13px;
+      box-shadow: inset 0 0 0 3px #2a3346;
+    }
+    .tly {
+      position: absolute;
+      inset: 13px;
+      border-radius: 50px;
+      overflow: hidden;
+      background: #1656b8;
+      color: #fff;
+    }
+    #f-tly-in {
+      padding: 56px 30px 30px;
+    }
+    .tly h3 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .tly p {
+      font-size: 17px;
+      line-height: 1.4;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+    .tq {
+      margin-top: 18px;
+    }
+    .tq > b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .tin {
+      position: relative;
+      height: 48px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+      font-size: 20px;
+      padding: 12px 14px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tin .chev {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      opacity: 0.8;
+    }
+    .topt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 46px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32);
+      font-size: 19px;
+      padding: 0 14px;
+      margin-bottom: 8px;
+    }
+    .topt i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+      flex: none;
+    }
+    .topt i.on {
+      background: #d9f24a;
+      box-shadow: inset 0 0 0 5px #1656b8, 0 0 0 2px #d9f24a;
+    }
+    .tbtn {
+      margin-top: 22px;
+      height: 58px;
+      border-radius: 10px;
+      background: #d9f24a;
+      color: #071c3d;
+      font-weight: 700;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+    #f-tly-done {
+      position: absolute;
+      inset: 0;
+      background: #1656b8;
+      padding: 120px 34px 0;
+    }
+    #f-tly-done h3 {
+      font-size: 34px;
+      white-space: nowrap;
+    }
+
     /* 2D titles */
     #f-titles {
       position: absolute;
@@ -590,6 +889,69 @@
               <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.4" fill="#D9F24A" /><path id="f-seam" d="M4 11c6 2 10 7 11 18M28 21c-6-2-10-7-11-18" stroke="#030A18" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
             </div>
 
+            <!-- member card (design of the website's card) -->
+            <div id="f-card" class="cbb">
+              <div id="f-card-in">
+                <div class="cd-lines"></div>
+                <div class="cd-row">
+                  <div class="cd-club">Les Padelistes<br />de Luminy</div>
+                  <div class="cd-season">2026 – 2027</div>
+                </div>
+                <div class="cd-holder">Carte membre<b>Ton nom ici</b></div>
+                <div id="f-card-shine"></div>
+              </div>
+            </div>
+
+            <!-- booking app: Tennis Padel Luminy (icon from the App Store) -->
+            <div id="f-app" class="cbb">
+              <div id="f-app-in">
+                <div class="app-col">
+                  <div id="f-app-icon" role="img" aria-label="Icône de l'application Tennis Padel Luminy"></div>
+                  <div id="f-app-name">Tennis Padel Luminy</div>
+                </div>
+                <div class="slots">
+                  <div class="slots-h" id="f-slots-h">Padel · jeudi 3 déc.</div>
+                  <div class="slot" id="f-s1">17h30<em class="full">Complet</em></div>
+                  <div class="slot" id="f-s2">19h<em class="free">Libre</em></div>
+                  <div class="slot" id="f-s3">20h30<em class="free">Libre</em></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- the association's Tally form « Réservation padel · Luminy » -->
+            <div id="f-form" class="cbb">
+              <div id="f-form-body">
+                <div class="tly">
+                  <div id="f-tly-in">
+                    <h3>Réservation padel · Luminy</h3>
+                    <p><b>Les Padelistes de Luminy</b><br />Une seule personne réserve pour tout le terrain. Le paiement se fait à l'accueil du Tennis de Luminy.</p>
+                    <div class="tq"><b>Prénom</b><div class="tin"><span id="f-v1">Alex</span></div></div>
+                    <div class="tq"><b>Nom</b><div class="tin"><span id="f-v2">Martin</span></div></div>
+                    <div class="tq"><b>Numéro de portable</b><div class="tin"><span id="f-v3">06 12 34 56 78</span></div></div>
+                    <div class="tq"><b>Jour</b><div class="tin"><span id="f-v4">03/12/2026</span></div></div>
+                    <div class="tq">
+                      <b>C'est en semaine ou le week-end ?</b>
+                      <div class="topt"><i id="f-v5"></i>En semaine (lundi → vendredi)</div>
+                      <div class="topt"><i></i>Le week-end (samedi → dimanche)</div>
+                    </div>
+                    <div class="tq"><b>Heure</b><div class="tin"><span id="f-v6">19h · heures pleines</span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></div></div>
+                    <div class="tq">
+                      <b>Court</b>
+                      <div class="topt"><i></i>Court 1</div>
+                      <div class="topt"><i id="f-v7"></i>Court 2</div>
+                      <div class="topt"><i></i>Court 3</div>
+                      <div class="topt"><i></i>Court 4</div>
+                    </div>
+                    <div class="tbtn" id="f-tbtn">Envoyer ma demande</div>
+                  </div>
+                  <div id="f-tly-done">
+                    <h3>Demande envoyée !</h3>
+                    <p>Le paiement se fera à l'accueil du Tennis de Luminy.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- giant phone -->
             <div id="f-phone">
               <div id="f-phone-body">
@@ -598,13 +960,13 @@
                   <div class="wa-tabs"><span>Toutes</span><span>Non lues</span><span>Groupes</span></div>
                   <div class="row" id="f-r1">
                     <div class="av" style="background: #5b7cfa">T</div>
-                    <div class="tx"><b>Thomas</b><div class="pv"><span id="f-r1a">Toi : Padel jeudi 18 h ?</span><span id="f-r1b">Pas dispo, désolé</span></div></div>
+                    <div class="tx"><b>Thomas</b><div class="pv"><span id="f-r1a">Toi : Padel jeudi 19 h ?</span><span id="f-r1b">Pas dispo, désolé</span></div></div>
                     <div class="tm">17:42</div>
                     <div class="badge" id="f-r1n">1</div>
                   </div>
                   <div class="row" id="f-r2">
                     <div class="av" style="background: #e0794a">Y</div>
-                    <div class="tx"><b>Yanis</b><div class="pv"><span id="f-r2a">Toi : Padel jeudi 18 h ?</span><span id="f-r2b">Pas dispo…</span></div></div>
+                    <div class="tx"><b>Yanis</b><div class="pv"><span id="f-r2a">Toi : Padel jeudi 19 h ?</span><span id="f-r2b">Pas dispo…</span></div></div>
                     <div class="tm">17:43</div>
                     <div class="badge" id="f-r2n">1</div>
                   </div>
@@ -614,6 +976,11 @@
                     <div class="tx" style="position: relative"><b>Les Padelistes de Luminy</b><div class="pv"><span>Inès : Qui joue ce week-end ?</span></div></div>
                     <div class="tm" style="z-index: 1">17:30</div>
                   </div>
+                  <div id="f-lock">
+                    <svg viewBox="0 0 96 112"><g id="f-shackle"><path d="M28 54 V36 a20 20 0 0 1 40 0 V54" stroke="#111B21" stroke-width="10" fill="none" stroke-linecap="round" /></g><rect x="12" y="50" width="72" height="58" rx="14" fill="#111B21" /><circle cx="48" cy="74" r="8" fill="#D9F24A" /><rect x="44" y="76" width="8" height="18" rx="4" fill="#D9F24A" /></svg>
+                    <b>Réservé aux membres</b>
+                    <span>Montre ta carte membre pour rejoindre le groupe</span>
+                  </div>
                 </div>
                 <div class="scr" id="f-chat">
                   <div class="ch-head">
@@ -622,7 +989,7 @@
                     <div><b>Les Padelistes de Luminy</b><small>Groupe</small></div>
                   </div>
                   <div class="ch-body">
-                    <div class="msg out" id="f-m1">Il nous manque 2 joueurs de notre niveau, jeudi 18 h. Qui est chaud ?<i>17:46</i></div>
+                    <div class="msg out" id="f-m1">Il nous manque 2 joueurs de notre niveau, jeudi 19 h. Qui est chaud ?<i>17:46</i></div>
                     <div class="msg in" id="f-m2"><b style="color: #c2410c">Léa</b>Moi ! J'arrive<i>17:46</i></div>
                     <div class="msg in" id="f-m3"><b style="color: #0e7490">Hugo</b>Moi aussi, même niveau que vous<i>17:47</i></div>
                   </div>
@@ -638,28 +1005,38 @@
       </div>
 
       <div id="f-titles">
-        <div id="f-t-time" class="grp clip" data-start="0.6" data-duration="5.0" data-track-index="1" style="left: 120px; top: 110px">
-          <div class="k" id="f-t-time-k"><i></i>Jeudi · 18 h</div>
+        <div id="f-t-time" class="grp clip" data-start="1.0" data-duration="3.7" data-track-index="1" style="left: 120px; top: 110px">
+          <div class="k" id="f-t-time-k"><i></i>Jeudi · 19 h</div>
           <div class="k-sub" id="f-t-time-s">Campus de Luminy</div>
         </div>
 
-        <div id="f-t-c1" class="grp clip" data-start="7.15" data-duration="4.0" data-track-index="1" style="left: 130px; top: 330px">
+        <div id="f-t-c1" class="grp clip" data-start="6.3" data-duration="3.85" data-track-index="1" style="left: 130px; top: 330px">
           <div class="cnt" id="f-c1">2<span style="opacity: 0.45">/4</span></div>
           <div class="cnt-l" id="f-c1l">joueurs</div>
         </div>
 
-        <div id="f-t-c2" class="grp clip" data-start="21.0" data-duration="2.2" data-track-index="1" style="left: 130px; top: 330px">
+        <div id="f-t-price" class="grp clip" data-start="22.4" data-duration="1.95" data-track-index="1" style="left: 120px; top: 110px">
+          <div class="cnt lime" id="f-price" style="font-size: 120px">12 € l'année</div>
+          <div class="cnt-l" id="f-early">8 € pour les 20 premiers</div>
+        </div>
+
+        <div id="f-t-c2" class="grp clip" data-start="24.05" data-duration="2.35" data-track-index="1" style="left: 130px; top: 330px">
           <div class="cnt" id="f-c2">
-            <span class="dig"><span class="roll" id="f-roll"><b>2</b><b>3</b><b class="lime">4</b></span></span><span style="opacity: 0.45">/4</span>
+            <span class="dig" data-layout-allow-overflow><span class="roll" id="f-roll"><b>2</b><b>3</b><b class="lime">4</b></span></span><span style="opacity: 0.45">/4</span>
           </div>
           <div class="cnt-l">joueurs</div>
         </div>
 
-        <div id="f-t-c3" class="grp clip" data-start="26.7" data-duration="2.9" data-track-index="1" style="left: 130px; top: 120px">
+        <div id="f-t-bk" class="grp clip" data-start="37.7" data-duration="1.75" data-track-index="1" style="left: 120px; top: 400px">
+          <div class="k" id="f-bk-k"><i></i>Demande envoyée</div>
+          <div class="cnt" id="f-bk-t" style="font-size: 92px; margin-top: 12px">Jeudi 19 h<br />Court 2</div>
+        </div>
+
+        <div id="f-t-c3" class="grp clip" data-start="39.55" data-duration="2.9" data-track-index="1" style="left: 130px; top: 120px">
           <div class="cnt lime" id="f-c3">4/4</div>
         </div>
 
-        <div id="f-t-cta" class="grp clip" data-start="30.55" data-duration="2.45" data-track-index="1" style="left: 120px; top: 130px">
+        <div id="f-t-cta" class="grp clip" data-start="44.9" data-duration="1.95" data-track-index="1" style="left: 120px; top: 130px">
           <div class="btn" id="f-btn">
             <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#030A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z" /></svg>Rejoindre le groupe WhatsApp
           </div>
@@ -686,40 +1063,50 @@
       }
       const once = (sel, from, to, t) => tl.fromTo(sel, from, { ...to }, t);
       const later = (sel, from, to, t) => tl.fromTo(sel, from, { ...to, immediateRender: false }, t);
+      const so = (o) => ({ svgOrigin: o });
+
+      // Voice anchors (film seconds), from the French voice-over cut into 11 clips in index.html:
+      // 1.07 Jeudi · 1.87 dix-neuf heures · 3.22 On est chauds · 5.40 sauf qu'il nous manque deux joueurs ·
+      // 8.63 de notre niveau · 11.02 On écrit aux potes · 12.38 / 13.69 Pas dispo · 15.52 Heureusement ·
+      // 19.23 Pour y entrer · 21.22 ta carte membre · 22.48 Douze euros · 24.12 Un message · 25.12 les réponses tombent ·
+      // 26.72 Deux joueurs · 27.65 même niveau · 28.53 même envie · 30.22 Reste le terrain · 31.34 l'appli Tennis Padel Luminy ·
+      // 33.53 créneaux libres · 35.55 le formulaire de l'asso · 39.58 Quatre joueurs · 40.61 un terrain ·
+      // 41.47 la partie peut commencer · 45.0 Prends ta carte · 45.84 rejoins le groupe · 48.13 Les Padelistes de Luminy
 
       // ================= CAMERA =================
       const C = (s, rz, cx, cy, cz, ox, oy) => ({ "--s": s, "--rx": 56, "--rz": rz, "--cx": cx, "--cy": cy, "--cz": cz, "--ox": ox, "--oy": oy });
       const PH = (s, rz) => C(s, rz, -650, 1050, 360, 330, 0);
       keys("#f-rig", "cam", [
         [0, C(0.24, -16, 0, 0, 0, 0, 30)],
-        [5.5, C(0.5, -36, -120, 0, 0, 120, 60), "power2.inOut"],
-        [6.35, C(1.3, -40, 650, 0, 130, 330, 60), "power2.inOut"],
-        [9.5, C(1.3, -46, 650, 0, 130, 330, 60), "sine.inOut"],
-        [10.3, C(0.82, -40, 0, 0, 120, 160, 80), "power2.inOut"],
-        [11.2, C(0.82, -43, 0, 0, 120, 160, 80), "sine.inOut"],
-        [12.1, PH(1.02, -40), "power2.inOut"],
-        [16.95, PH(1.02, -42), "sine.inOut"],
-        [17.3, PH(1.14, -42), "expo.out"],
-        [23.0, PH(1.14, -45), "sine.inOut"],
-        [24.0, C(0.5, -28, 250, -900, 0, 0, 40), "power2.inOut"],
-        [26.2, C(0.54, -31, 300, -450, 0, 0, 40), "sine.inOut"],
-        [26.9, C(0.6, -34, 0, 0, 0, 0, 100), "power2.inOut"],
-        [32.6, C(0.68, -52, 0, 0, 0, 0, 100), "sine.inOut"],
-        [33.2, C(1.0, -55, 200, -100, 932, 0, 0), "power2.inOut"],
+        [4.7, C(0.5, -36, -120, 0, 0, 120, 60), "power2.inOut"],
+        [5.5, C(1.3, -40, 650, 0, 130, 330, 60), "power2.inOut"],
+        [8.55, C(1.3, -46, 650, 0, 130, 330, 60), "sine.inOut"],
+        [9.3, C(0.82, -40, 0, 0, 120, 160, 80), "power2.inOut"],
+        [10.15, C(0.82, -42, 0, 0, 120, 160, 80), "sine.inOut"],
+        [11.0, PH(1.02, -40), "power2.inOut"],
+        [15.42, PH(1.02, -42), "sine.inOut"],
+        [15.75, PH(1.14, -42), "expo.out"],
+        [26.3, PH(1.14, -46), "sine.inOut"],
+        [27.1, C(1.1, -32, 150, -1490, 120, 0, 40), "power2.inOut"],
+        [29.7, C(1.1, -35, 150, -1490, 120, 0, 40), "sine.inOut"],
+        [30.5, C(1.0, -38, 1650, -500, 300, 0, 10), "power2.inOut"],
+        [34.75, C(1.0, -41, 1650, -500, 300, 0, 10), "sine.inOut"],
+        [35.35, C(1.0, -42, 1850, 520, 440, 260, 0), "power2.inOut"],
+        [38.6, C(1.0, -44, 1850, 520, 440, 260, 0), "sine.inOut"],
+        [39.5, C(0.6, -34, 0, 0, 0, 0, 100), "power2.inOut"],
+        [46.9, C(0.7, -54, 0, 0, 0, 0, 100), "sine.inOut"],
+        [47.6, C(1.0, -57, 200, -100, 932, 0, 0), "power2.inOut"],
       ]);
-      // motion blur on the flights
       const B = (v) => ({ "--blur": v });
       const bk = [[0, B(0)]];
-      [[5.5, 6.35], [11.2, 12.1], [23.0, 24.0], [26.2, 26.9]].forEach(([a, b]) => bk.push([a, B(0)], [(a + b) / 2, B(3.5), "power2.in"], [b, B(0), "power2.out"]));
-      bk.push([33.0, B(0)], [33.6, B(3), "power2.in"]);
+      [[4.7, 5.5], [10.15, 11.0], [26.3, 27.1], [29.7, 30.5], [34.75, 35.35], [38.6, 39.5]].forEach(([a, b]) => bk.push([a, B(0)], [(a + b) / 2, B(3.5), "power2.in"], [b, B(0), "power2.out"]));
+      bk.push([47.35, B(0)], [47.95, B(3), "power2.in"]);
       keys("#f-cam", "blur", bk);
-      // dive into the ball
-      keys("#f-cam", "zoom", [[0, { "--z": 1 }], [33.1, { "--z": 1 }], [33.6, { "--z": 40 }, "power3.in"]]);
-      once("#f-iris", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 33.22);
-      once("#f-seam", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, 33.22);
+      keys("#f-cam", "zoom", [[0, { "--z": 1 }], [47.5, { "--z": 1 }], [47.95, { "--z": 40 }, "power3.in"]]);
+      once("#f-iris", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 47.62);
+      once("#f-seam", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, 47.62);
 
       // ================= THE WORLD BUILDS =================
-      // trees spring up in a wave from the far edge in toward the clearing
       document.querySelectorAll("#f-rig .grow[data-d]").forEach((el) => {
         const d = +el.dataset.d;
         const t = 1.3 - (d - 1700) / 1200;
@@ -738,115 +1125,132 @@
       once(".pole-in", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "back.out(1.4)", stagger: 0.07 }, 2.1);
       once(".lamp-on", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
 
-      // ================= PLAYERS =================
-      const so = (id) => ({ svgOrigin: id });
-      // P1 and P2 drop in and land with a squash, then jump on "on est chauds"
-      [["#f-p1", 3.35], ["#f-p2", 3.6]].forEach(([p, t]) => {
+      // ================= YOU AND YOUR MATE =================
+      [["#f-p1", 2.45], ["#f-p2", 2.7]].forEach(([p, t]) => {
         once(p + "-in", { y: -900, scaleY: 1.15, opacity: 0 }, { y: 0, scaleY: 1.15, opacity: 1, duration: 0.42, ease: "power2.in" }, t);
         later(p + "-in", { scaleY: 1.15 }, { scaleY: 0.82, duration: 0.07, ease: "power2.out" }, t + 0.42);
         later(p + "-in", { scaleY: 0.82 }, { scaleY: 1, duration: 0.35, ease: "elastic.out(1, 0.45)" }, t + 0.49);
         once(p + "-sh", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.in" }, t);
       });
-      [["#f-p1", 4.95], ["#f-p2", 5.05]].forEach(([p, t]) => {
+      // "On est chauds": a jump, rackets up
+      [["#f-p1", 3.32], ["#f-p2", 3.56]].forEach(([p, t]) => {
         later(p + "-in", { y: 0, scaleY: 1 }, { y: 0, scaleY: 0.86, duration: 0.1, ease: "power2.out" }, t);
         later(p + "-in", { y: 0, scaleY: 0.86 }, { y: -90, scaleY: 1.08, duration: 0.22, ease: "power2.out" }, t + 0.1);
         later(p + "-in", { y: -90, scaleY: 1.08 }, { y: 0, scaleY: 1, duration: 0.22, ease: "power2.in" }, t + 0.32);
       });
-      once("#p1-armR", { rotation: 0, ...so("89 116") }, { rotation: -130, duration: 0.22, ease: "power3.out", ...so("89 116") }, 5.0);
-      later("#p1-armR", { rotation: -130 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 5.5);
-      once("#p2-armR", { rotation: 0, ...so("89 116") }, { rotation: -110, duration: 0.22, ease: "power3.out", ...so("89 116") }, 5.1);
-      later("#p2-armR", { rotation: -110 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 5.6);
+      once("#p1-armR", { rotation: 0, ...so("89 116") }, { rotation: -130, duration: 0.22, ease: "power3.out", ...so("89 116") }, 3.37);
+      later("#p1-armR", { rotation: -130 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 3.87);
+      once("#p2-armR", { rotation: 0, ...so("89 116") }, { rotation: -110, duration: 0.22, ease: "power3.out", ...so("89 116") }, 3.61);
+      later("#p2-armR", { rotation: -110 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 4.11);
 
-      // level meters appear on "de notre niveau"
-      once(["#p1-meter", "#p2-meter", "#g3-meter", "#g4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", stagger: 0.12 }, 9.7);
+      // ghosts: the two missing players ("deux joueurs"), level meters ("de notre niveau")
+      once("#f-g3-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.3);
+      once("#f-g4-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 6.6);
+      later(["#f-g3-in", "#f-g4-in"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 39.75);
+      once(["#p1-meter", "#p2-meter", "#g3-meter", "#g4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", stagger: 0.12 }, 8.6);
       once(["#p3-meter", "#p4-meter"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
 
-      // ghosts: the two missing players
-      once("#f-g3-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.2);
-      once("#f-g4-in", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.5);
-      later(["#f-g3-in", "#f-g4-in"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.in" }, 26.35);
-
-      // P1 pulls out the phone, then slumps on the two refusals
-      later("#p1-armR", { rotation: 0 }, { rotation: -60, duration: 0.3, ease: "power2.out", ...so("89 116") }, 11.7);
-      later("#f-p1-in", { scaleY: 1 }, { scaleY: 0.92, duration: 0.25, ease: "power2.out" }, 13.95);
-      later("#f-p1-in", { scaleY: 0.92 }, { scaleY: 0.86, duration: 0.25, ease: "power2.out" }, 15.45);
-      once("#p1-mouth", { attr: { d: "M53 92 Q61 99 69 92" } }, { attr: { d: "M53 96 Q61 89 69 96" }, duration: 0.15 }, 13.95);
-      // relief on "Heureusement"
-      later("#f-p1-in", { scaleY: 0.86 }, { scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 17.06);
-      later("#p1-mouth", { attr: { d: "M53 96 Q61 89 69 96" } }, { attr: { d: "M52 91 Q61 102 70 91" }, duration: 0.15 }, 17.06);
-      later("#p1-armR", { rotation: -60 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 23.2);
-
-      // P3 and P4 walk out of the forest, through the door at the net, to the empty spots
-      const walk = (id, pts) => {
-        keys(id + "," + id + "-sh", id + "w", pts.map(([t, x, y, e]) => [t, { "--px": x, "--py": y }, e]));
-      };
-      walk("#f-p3", [[0, 60, -2500], [23.4, 60, -2500], [25.2, 140, -700, "none"], [26.5, 650, 300, "power1.out"]]);
-      walk("#f-p4", [[0, 160, -2760], [23.55, 160, -2760], [25.35, 200, -720, "none"], [26.55, 650, -300, "power1.out"]]);
-      ["p3", "p4"].forEach((p, i) => {
-        const t0 = 23.4 + i * 0.15;
-        tl.fromTo("#" + p + "-legL", { rotation: -22, ...so("52 194") }, { rotation: 22, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true, ...so("52 194") }, t0);
-        tl.fromTo("#" + p + "-legR", { rotation: 22, ...so("69 194") }, { rotation: -22, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true, ...so("69 194") }, t0);
-        tl.fromTo("#f-" + p + "-in", { y: 0 }, { y: -8, duration: 0.2, ease: "sine.inOut", repeat: 15, yoyo: true }, t0);
-      });
-      // they come out of the trees
-      once(["#f-p3-in", "#f-p4-in", "#f-p3-sh", "#f-p4-sh"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 23.35);
-      // their level matches ours on "même niveau"
-      once(["#p3-meter", "#p4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 24.5);
-      [".p3-dot", ".p4-dot"].forEach((d, i) => {
-        document.querySelectorAll(d).forEach((el, k) => {
-          if (k < 3) tl.fromTo(el, { attr: { fill: "rgba(217,242,74,0)" } }, { attr: { fill: "#D9F24A" }, duration: 0.12, ease: "none" }, 24.64 + i * 0.12 + k * 0.08);
-        });
-      });
-      // rackets up on "même envie"
-      once("#p3-armR", { rotation: 0, ...so("89 116") }, { rotation: -140, duration: 0.22, ease: "power3.out", ...so("89 116") }, 25.46);
-      later("#p3-armR", { rotation: -140 }, { rotation: 0, duration: 0.35, ease: "power2.inOut", ...so("89 116") }, 26.0);
-      once("#p4-armR", { rotation: 0, ...so("89 116") }, { rotation: -140, duration: 0.22, ease: "power3.out", ...so("89 116") }, 25.56);
-      later("#p4-armR", { rotation: -140 }, { rotation: 0, duration: 0.35, ease: "power2.inOut", ...so("89 116") }, 26.1);
-
-      // ================= FLOODLIGHTS ON =================
-      later(".lamp-on", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", stagger: 0.05 }, 26.74);
-      once("#f-lit", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 26.76);
+      // phone out, two refusals, relief
+      later("#p1-armR", { rotation: 0 }, { rotation: -60, duration: 0.3, ease: "power2.out", ...so("89 116") }, 11.0);
+      later("#f-p1-in", { scaleY: 1 }, { scaleY: 0.92, duration: 0.25, ease: "power2.out" }, 12.4);
+      later("#f-p1-in", { scaleY: 0.92 }, { scaleY: 0.86, duration: 0.25, ease: "power2.out" }, 13.7);
+      once("#p1-mouth", { attr: { d: "M53 92 Q61 99 69 92" } }, { attr: { d: "M53 96 Q61 89 69 96" }, duration: 0.15 }, 12.4);
+      later("#f-p1-in", { scaleY: 0.86 }, { scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 15.52);
+      later("#p1-mouth", { attr: { d: "M53 96 Q61 89 69 96" } }, { attr: { d: "M52 91 Q61 102 70 91" }, duration: 0.15 }, 15.52);
+      later("#p1-armR", { rotation: -60 }, { rotation: 0, duration: 0.4, ease: "power2.inOut", ...so("89 116") }, 26.4);
 
       // ================= THE PHONE =================
-      keys("#f-rig", "phone", [[0, { "--pz": -420 }], [11.65, { "--pz": -420 }], [12.25, { "--pz": 360 }, "back.out(1.3)"], [23.1, { "--pz": 360 }], [23.7, { "--pz": -420 }, "power2.in"]]);
+      keys("#f-rig", "phone", [[0, { "--pz": -420 }], [10.4, { "--pz": -420 }], [11.0, { "--pz": 360 }, "back.out(1.3)"], [26.3, { "--pz": 360 }], [26.9, { "--pz": -420 }, "power2.in"]]);
       once(["#f-r1b", "#f-r2b"], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
       once(["#f-r1n", "#f-r2n"], { scale: 0 }, { scale: 0, duration: 0.01 }, 0);
-      // the two refusals
-      [["1", 13.9], ["2", 15.43]].forEach(([n, t]) => {
+      [["1", 12.38], ["2", 13.69]].forEach(([n, t]) => {
         later("#f-r" + n + "a", { opacity: 1 }, { opacity: 0, duration: 0.1 }, t);
         later("#f-r" + n + "b", { opacity: 0 }, { opacity: 1, duration: 0.12 }, t);
         later("#f-r" + n + "n", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2.5)" }, t);
         once("#f-r" + n, { backgroundColor: "rgba(255,90,90,0)" }, { backgroundColor: "rgba(255,90,90,0.14)", duration: 0.12 }, t);
       });
-      // "Heureusement": the group row lights up and opens into the chat
-      once("#f-grow-row", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 17.06);
+      // "Heureusement": the group lights up… but it is for members only
+      once("#f-grow-row", { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out" }, 15.52);
+      once("#f-lock", { yPercent: 105 }, { yPercent: 0, duration: 0.35, ease: "power3.out" }, 17.6);
+      // "ta carte membre": the member card rises, taps the phone, the lock opens
+      keys("#f-rig", "card", [[0, { "--kz": -320 }], [21.0, { "--kz": -320 }], [21.45, { "--kz": 532 }, "back.out(1.4)"], [23.7, { "--kz": 532 }], [24.15, { "--kz": -320 }, "power2.in"]]);
+      once("#f-card-shine", { xPercent: -120 }, { xPercent: 120, duration: 0.6, ease: "power2.inOut" }, 21.35);
+      once("#f-card-in", { x: 0, rotation: 0 }, { x: 175, rotation: 4, duration: 0.25, ease: "power3.in" }, 21.77);
+      later("#f-card-in", { x: 175, rotation: 4 }, { x: 0, rotation: 0, duration: 0.35, ease: "power2.out" }, 22.05);
+      once("#f-shackle", { rotation: 0, ...so("68 54") }, { rotation: -32, y: -12, duration: 0.22, ease: "back.out(2)", ...so("68 54") }, 22.02);
+      later("#f-lock", { yPercent: 0 }, { yPercent: 105, duration: 0.3, ease: "power2.in" }, 22.2);
       once("#f-chat", { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 0 }, { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 0, duration: 0.01 }, 0);
-      later("#f-chat", { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0% round 48px)", opacity: 1, duration: 0.45, ease: "power3.inOut" }, 17.55);
-      // typing the message, then sending it
-      once("#f-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(12)" }, 19.95);
-      once("#f-ph", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 19.95);
-      later("#f-typed", { opacity: 1 }, { opacity: 0, duration: 0.06 }, 20.5);
-      later("#f-ph", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 20.56);
-      once("#f-m1", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 20.5);
-      once("#f-m2", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 21.95);
-      once("#f-m3", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 22.6);
+      later("#f-chat", { clipPath: "inset(58% 0% 26% 0% round 0px)", opacity: 1 }, { clipPath: "inset(0% 0% 0% 0% round 48px)", opacity: 1, duration: 0.45, ease: "power3.inOut" }, 22.4);
+      // the message, typed and sent; the answers come in
+      once("#f-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(12)" }, 23.55);
+      once("#f-ph", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 23.55);
+      later("#f-typed", { opacity: 1 }, { opacity: 0, duration: 0.06 }, 24.1);
+      later("#f-ph", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 24.16);
+      once("#f-m1", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 24.12);
+      once("#f-m2", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 25.3);
+      once("#f-m3", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power3.out" }, 25.95);
 
-      // ================= RALLY =================
-      // hits land one frame before the racket sounds (rally.mp3 placed at 28.0)
+      // ================= LÉA AND HUGO =================
+      const walk = (id, pts) => keys(id + "," + id + "-sh", id + "w", pts.map(([t, x, y, e]) => [t, { "--px": x, "--py": y }, e]));
+      walk("#f-p3", [[0, 60, -1950], [26.6, 60, -1950], [27.5, 80, -1450, "power1.out"], [38.4, 80, -1450], [39.2, 140, -700, "none"], [40.0, 650, 300, "power1.out"]]);
+      walk("#f-p4", [[0, 180, -2050], [26.75, 180, -2050], [27.65, 220, -1520, "power1.out"], [38.5, 220, -1520], [39.3, 200, -720, "none"], [40.1, 650, -300, "power1.out"]]);
+      once(["#f-p3-in", "#f-p4-in", "#f-p3-sh", "#f-p4-sh"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 26.6);
+      ["p3", "p4"].forEach((p, i) => {
+        [[26.6 + i * 0.15, 4], [38.4 + i * 0.1, 8]].forEach(([t0, n]) => {
+          tl.fromTo("#" + p + "-legL", { rotation: -22, ...so("52 194") }, { rotation: 22, duration: 0.2, ease: "sine.inOut", repeat: n * 2 - 1, yoyo: true, ...so("52 194") }, t0);
+          tl.fromTo("#" + p + "-legR", { rotation: 22, ...so("69 194") }, { rotation: -22, duration: 0.2, ease: "sine.inOut", repeat: n * 2 - 1, yoyo: true, ...so("69 194") }, t0);
+          tl.fromTo("#f-" + p + "-in", { y: 0 }, { y: -8, duration: 0.2, ease: "sine.inOut", repeat: n * 2 - 1, yoyo: true }, t0);
+        });
+      });
+      // same level ("même niveau"), same drive ("même envie")
+      once(["#p3-meter", "#p4-meter"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 27.5);
+      [".p3-dot", ".p4-dot"].forEach((d, i) => {
+        document.querySelectorAll(d).forEach((el, k) => {
+          if (k < 3) tl.fromTo(el, { attr: { fill: "rgba(217,242,74,0)" } }, { attr: { fill: "#D9F24A" }, duration: 0.12, ease: "none" }, 27.65 + i * 0.12 + k * 0.08);
+        });
+      });
+      [["p3", 28.53], ["p4", 28.63]].forEach(([p, t]) => {
+        once("#" + p + "-armR", { rotation: 0, ...so("89 116") }, { rotation: -140, duration: 0.22, ease: "power3.out", ...so("89 116") }, t);
+        later("#" + p + "-armR", { rotation: -140 }, { rotation: 0, duration: 0.35, ease: "power2.inOut", ...so("89 116") }, t + 0.55);
+      });
+
+      // ================= THE COURT: APP, THEN THE FORM =================
+      keys("#f-rig", "app", [[0, { "--az": -420 }], [29.9, { "--az": -420 }], [30.5, { "--az": 300 }, "back.out(1.2)"], [35.0, { "--az": 300 }], [35.5, { "--az": -420 }, "power2.in"]]);
+      once("#f-app-name", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 31.34);
+      once("#f-app-icon", { scale: 1 }, { scale: 0.9, duration: 0.1, ease: "power2.out" }, 32.9);
+      later("#f-app-icon", { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 33.0);
+      once("#f-slots-h", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 33.45);
+      [["#f-s1", 33.6], ["#f-s2", 33.8], ["#f-s3", 34.0]].forEach(([s, t]) => once(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, t));
+      once("#f-s2", { boxShadow: "inset 0 0 0 2px rgba(244,247,251,0.14)", scale: 1 }, { boxShadow: "inset 0 0 0 4px #D9F24A", scale: 1.06, duration: 0.2, ease: "power3.out", immediateRender: false }, 34.35);
+      keys("#f-rig", "form", [[0, { "--fz": -520 }], [34.7, { "--fz": -520 }], [35.3, { "--fz": 440 }, "back.out(1.2)"], [38.7, { "--fz": 440 }], [39.2, { "--fz": -520 }, "power2.in"]]);
+      [["#f-v1", 35.6], ["#f-v2", 35.85], ["#f-v3", 36.05], ["#f-v4", 36.3]].forEach(([s, t]) => once(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.2, ease: "steps(8)" }, t));
+      once("#f-v5", { attr: { class: "" } }, { attr: { class: "on" }, duration: 0.01 }, 36.5);
+      once("#f-tly-in", { y: 0 }, { y: -560, duration: 0.35, ease: "power2.inOut" }, 36.65);
+      once("#f-v6", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.15, ease: "power2.out" }, 37.05);
+      once("#f-v7", { attr: { class: "" } }, { attr: { class: "on" }, duration: 0.01 }, 37.25);
+      once("#f-tbtn", { scale: 1 }, { scale: 0.94, duration: 0.08, ease: "power2.out" }, 37.5);
+      later("#f-tbtn", { scale: 0.94 }, { scale: 1, duration: 0.15, ease: "power2.out" }, 37.58);
+      once("#f-tly-done", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 37.68);
+
+      // ================= MATCH =================
+      later(".lamp-on", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", stagger: 0.05 }, 40.58);
+      once("#f-lit", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 40.6);
+      // hits land one frame before the racket sounds (rally clips at 41.5 and 45.3)
       const H = [
-        [28.62, -600, 300, 130, "p1"],
-        [29.18, 600, 300, 100, "p3"],
-        [29.76, -600, -300, 100, "p2"],
-        [30.25, 600, -300, 100, "p4"],
-        [30.8, -600, 300, 100, "p1"],
-        [31.33, 600, 300, 100, "p3"],
-        [31.9, -600, -300, 100, "p2"],
+        [42.12, -600, 300, 130, "p1"],
+        [42.68, 600, 300, 100, "p3"],
+        [43.26, -600, -300, 100, "p2"],
+        [43.76, 600, -300, 100, "p4"],
+        [44.3, -600, 300, 100, "p1"],
+        [44.83, 600, 300, 100, "p3"],
+        [45.32, -600, -300, 100, "p2"],
+        [45.88, 600, -300, 100, "p4"],
+        [46.46, -600, 300, 100, "p1"],
       ];
       const P = (x, y) => ({ "--bx": x, "--by": y });
       const Z = (z) => ({ "--bz": z });
-      // before the serve the ball sits in P1's hand; a couple of bounces on "on est chauds"
       const xy = [[0, P(-600, 300)]];
-      const zk = [[0, Z(120)], [4.95, Z(120)], [5.15, Z(0), "power2.in"], [5.35, Z(120), "power2.out"], [5.55, Z(0), "power2.in"], [5.75, Z(120), "power2.out"], [28.25, Z(120)], [28.45, Z(260), "power2.out"], [28.62, Z(130), "power2.in"]];
+      const zk = [[0, Z(120)], [3.25, Z(120)], [3.45, Z(0), "power2.in"], [3.65, Z(120), "power2.out"], [3.85, Z(0), "power2.in"], [4.05, Z(120), "power2.out"], [41.75, Z(120)], [41.95, Z(260), "power2.out"], [42.12, Z(130), "power2.in"]];
       for (let i = 0; i < H.length - 1; i++) {
         const [t0, x0, y0] = H[i];
         const [t1, x1, y1, z1] = H[i + 1];
@@ -855,9 +1259,8 @@
         xy.push([t0, P(x0, y0)], [tb, P(xb, yb), "none"], [t1, P(x1, y1), "none"]);
         zk.push([t0 + (tb - t0) * 0.45, Z(250), "power2.out"], [tb, Z(0), "power2.in"], [t1, Z(z1), "power2.out"]);
       }
-      // the last shot is a lob that the camera dives into
-      xy.push([33.2, P(200, -100), "power1.out"]);
-      zk.push([33.2, Z(900), "power2.out"]);
+      xy.push([47.6, P(200, -100), "power1.out"]);
+      zk.push([47.6, Z(900), "power2.out"]);
       keys("#f-rig", "bxy", xy);
       keys("#f-rig", "bz", zk);
       H.forEach(([t, , , , p]) => {
@@ -868,20 +1271,26 @@
       // ================= TITLES =================
       const blurIn = (sel, t, d) => once(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d || 0.18, ease: "power2.out" }, t);
       const blurOut = (sel, t) => later(sel, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
-      blurIn("#f-t-time-k", 0.65);
-      blurIn("#f-t-time-s", 0.9);
-      blurOut(["#f-t-time-k", "#f-t-time-s"], 5.35);
-      once("#f-c1", { opacity: 0, scale: 0.7, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 7.2);
-      blurIn("#f-c1l", 7.4);
-      blurOut(["#f-c1", "#f-c1l"], 10.9);
-      blurIn("#f-c2", 21.05, 0.15);
-      once("#f-roll", { yPercent: 0 }, { yPercent: -33.333, duration: 0.18, ease: "power3.out" }, 21.95);
-      later("#f-roll", { yPercent: -33.333 }, { yPercent: -66.666, duration: 0.18, ease: "power3.out" }, 22.6);
-      blurOut("#f-c2", 23.0);
-      once("#f-c3", { opacity: 0, scale: 1.4, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }, 26.76);
-      blurOut("#f-c3", 29.4);
-      once("#f-btn", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 30.72);
-      blurOut("#f-btn", 32.8);
+      blurIn("#f-t-time-k", 1.05);
+      blurIn("#f-t-time-s", 1.3);
+      blurOut(["#f-t-time-k", "#f-t-time-s"], 4.45);
+      once("#f-c1", { opacity: 0, scale: 0.7, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 6.35);
+      blurIn("#f-c1l", 6.55);
+      blurOut(["#f-c1", "#f-c1l"], 9.95);
+      once("#f-price", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 22.45);
+      blurIn("#f-early", 22.8);
+      blurOut(["#f-price", "#f-early"], 24.15);
+      blurIn("#f-c2", 24.1, 0.15);
+      once("#f-roll", { yPercent: 0 }, { yPercent: -33.333, duration: 0.18, ease: "power3.out" }, 25.3);
+      later("#f-roll", { yPercent: -33.333 }, { yPercent: -66.666, duration: 0.18, ease: "power3.out" }, 25.95);
+      blurOut("#f-c2", 26.2);
+      blurIn("#f-bk-k", 37.75);
+      once("#f-bk-t", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 37.85);
+      blurOut(["#f-bk-k", "#f-bk-t"], 39.25);
+      once("#f-c3", { opacity: 0, scale: 1.4, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }, 39.58);
+      blurOut("#f-c3", 42.25);
+      once("#f-btn", { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 45.0);
+      blurOut("#f-btn", 46.7);
 
       window.__timelines["foret"] = tl;
     })();

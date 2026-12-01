@@ -1,0 +1,294 @@
+    /* lock sheet on the group (members only) */
+    #f-lock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50%;
+      background: #fff;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -12px 40px rgba(3, 10, 24, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 30px 0;
+      text-align: center;
+      z-index: 2;
+    }
+    #f-lock svg {
+      width: 96px;
+      height: 112px;
+      overflow: visible;
+    }
+    #f-lock b {
+      font-size: 27px;
+      margin-top: 14px;
+    }
+    #f-lock span {
+      font-size: 20px;
+      color: #667781;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    /* member card (the site's design), centre pivot like the phone */
+    .cbb {
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    #f-card {
+      transform: translate3d(-1300px, 1060px, calc(var(--kz) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-card-in {
+      position: absolute;
+      left: -300px;
+      top: -189px;
+      width: 600px;
+      height: 378px;
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #2a7af0, #1656b8 55%, #0e3a7a);
+      color: #f4f7fb;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 0 30px 60px -20px rgba(3, 10, 24, 0.55);
+    }
+    .cd-lines {
+      position: absolute;
+      inset: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      background: linear-gradient(90deg, transparent calc(50% - 1.5px), rgba(255, 255, 255, 0.4) calc(50% - 1.5px), rgba(255, 255, 255, 0.4) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+    }
+    .cd-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .cd-club {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .cd-season {
+      background: #d9f24a;
+      color: #030a18;
+      font-weight: 700;
+      font-size: 21px;
+      padding: 7px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .cd-holder {
+      position: relative;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .cd-holder b {
+      display: block;
+      font-size: 40px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 4px;
+    }
+    #f-card-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+    }
+
+    /* the booking app: real App Store icon + free slots */
+    #f-app {
+      transform: translate3d(1650px, -500px, calc(var(--az) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-app-in {
+      position: absolute;
+      left: -420px;
+      top: -240px;
+      width: 840px;
+      height: 480px;
+      display: flex;
+      gap: 44px;
+      align-items: flex-start;
+    }
+    .app-col {
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #f-app-icon {
+      width: 360px;
+      height: 360px;
+      border-radius: 80px;
+      overflow: hidden;
+      background: #fff url("assets/img/app-tennis-padel-luminy.png") center / 100% 100% no-repeat;
+      box-shadow: 0 30px 60px -18px rgba(3, 10, 24, 0.6), inset 0 0 0 2px rgba(3, 10, 24, 0.08);
+    }
+    #f-app-name {
+      margin-top: 22px;
+      font-weight: 700;
+      font-size: 34px;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(3, 10, 24, 0.6);
+      white-space: nowrap;
+    }
+    .slots {
+      width: 436px;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .slots-h {
+      font-weight: 700;
+      font-size: 30px;
+      color: #fff;
+      text-shadow: 0 4px 18px rgba(3, 10, 24, 0.6);
+      margin-bottom: 4px;
+    }
+    .slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(3, 10, 24, 0.72);
+      color: #f4f7fb;
+      border-radius: 20px;
+      padding: 18px 24px;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px rgba(244, 247, 251, 0.14);
+    }
+    .slot em {
+      font-style: normal;
+      font-size: 24px;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+    .slot .full {
+      background: rgba(255, 138, 128, 0.18);
+      color: #ff8a80;
+    }
+    .slot .free {
+      background: rgba(217, 242, 74, 0.18);
+      color: #d9f24a;
+    }
+
+    /* the association's Tally booking form, rebuilt from its blocks and theme */
+    #f-form {
+      transform: translate3d(1850px, 520px, calc(var(--fz) * 1px)) rotateZ(calc(var(--rz) * -1deg))
+        rotateX(calc(var(--rx) * -1deg));
+    }
+    #f-form-body {
+      position: absolute;
+      left: -230px;
+      top: -440px;
+      width: 460px;
+      height: 880px;
+      border-radius: 62px;
+      background: #0a0f1a;
+      padding: 13px;
+      box-shadow: inset 0 0 0 3px #2a3346;
+    }
+    .tly {
+      position: absolute;
+      inset: 13px;
+      border-radius: 50px;
+      overflow: hidden;
+      background: #1656b8;
+      color: #fff;
+    }
+    #f-tly-in {
+      padding: 56px 30px 30px;
+    }
+    .tly h3 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .tly p {
+      font-size: 17px;
+      line-height: 1.4;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+    .tq {
+      margin-top: 18px;
+    }
+    .tq > b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .tin {
+      position: relative;
+      height: 48px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+      font-size: 20px;
+      padding: 12px 14px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tin .chev {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      opacity: 0.8;
+    }
+    .topt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 46px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32);
+      font-size: 19px;
+      padding: 0 14px;
+      margin-bottom: 8px;
+    }
+    .topt i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+      flex: none;
+    }
+    .topt i.on {
+      background: #d9f24a;
+      box-shadow: inset 0 0 0 5px #1656b8, 0 0 0 2px #d9f24a;
+    }
+    .tbtn {
+      margin-top: 22px;
+      height: 58px;
+      border-radius: 10px;
+      background: #d9f24a;
+      color: #071c3d;
+      font-weight: 700;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+    #f-tly-done {
+      position: absolute;
+      inset: 0;
+      background: #1656b8;
+      padding: 120px 34px 0;
+    }
+    #f-tly-done h3 {
+      font-size: 40px;
+    }

@@ -1,22 +1,23 @@
-# SPEC — « Il nous manque 2 joueurs » (39 s)
+# SPEC — « Il nous manque 2 joueurs » (53 s)
 
-GOAL:    l'étudiant de Luminy se reconnaît dans le problème (2 joueurs de son niveau manquent) et retient que le groupe WhatsApp des Padelistes de Luminy le règle.
+GOAL:    l'étudiant de Luminy se reconnaît dans le problème (2 joueurs de son niveau manquent) et retient le parcours complet :
+         carte membre → groupe WhatsApp → créneau sur l'appli Tennis Padel Luminy → formulaire Tally → match.
 OUTPUT:  HyperFrames, 1920 x 1080, 30 fps
-TIME:    39 s x 30 = 1170 images. La voix off (ElevenLabs v3 via FLORA, voix « Liam ») donne le tempo. La musique (ElevenLabs Music v2.5, 112 BPM) démarre vraiment à 17,06 s, sur « Heureusement ».
-LOOK:    clairière en forêt vue en 3D isométrique (rotateX 56°, rotateZ -16 à -55°, perspective 5200 px).
-         Herbe #64A952 → #4F9443, sapins #1E5B3A / #2A7347 / #3B8A55, arbres ronds #3E8B45 / #57A350, chemin #C9A36D.
-         Terrain #1B62CF avec des lignes blanches de 7 px ; accent citron #D9F24A (balle, compteur 4/4, bouton, carte de fin).
-         Titres en Archivo Black, texte en Inter 700. Les joueurs, les arbres et les projecteurs sont des panneaux qui font toujours face à la caméra.
-OBJECTS: terrain avec filet, vitres et 4 projecteurs ; 4 joueurs (toi en citron, ton pote, Léa, Hugo) avec une jauge de niveau à 5 points ;
-         2 fantômes en pointillés « ? » ; téléphone géant WhatsApp (liste des discussions, puis groupe) ; la balle ; le logo officiel de l'asso.
-MOTION:  la forêt pousse en vague (back.out 1.7) ; le terrain se construit (expo.out) ; vols caméra de 0,9 à 1 s en power2.inOut avec un flou de 3,5 px ;
-         coup de zoom expo.out sur « Heureusement » ; cycle de marche à 0,2 s par pas ; frappes calées sur le son du rally.
-SHOTS:   0–5,5     la forêt pousse, le terrain se construit, toi et ton pote atterrissez ; « Jeudi · 18 h »
-         5,5–11,2  plongée sur la moitié vide : 2 fantômes « ? », compteur 2/4, jauges de niveau
-         11,2–17   le téléphone géant sort de terre : Thomas et Yanis répondent « Pas dispo »
-         17–23     « Heureusement » : la ligne du groupe s'allume et s'ouvre ; message envoyé, Léa et Hugo répondent, le compteur passe 2/4 → 3/4 → 4/4
-         23–26,5   recul : Léa et Hugo sortent de la forêt, même niveau, raquettes levées
-         26,7–33   projecteurs allumés, 4/4, rally ; bouton « Rejoindre le groupe WhatsApp »
-         33–33,6   lob, la caméra plonge dans la balle → fond citron
-         33,6–39   logo officiel construit en 3 temps, @les.padelistes.de.luminy, « Rejoins le groupe WhatsApp »
+TIME:    53 s x 30 = 1590 images. La voix off (Gemini TTS via FLORA, français natif fr-FR, voix « Puck ») est découpée en 11 morceaux et donne le tempo.
+         La musique (ElevenLabs Music v2.5, 112 BPM, data-media-start 1.58) démarre vraiment à 15,52 s, sur « Heureusement ».
+LOOK:    clairière en forêt vue en 3D isométrique (rotateX 56°, perspective 5200 px). Herbe #64A952 → #4F9443, sapins et arbres ronds, chemin #C9A36D.
+         Terrain #1B62CF ; accent citron #D9F24A. Titres en Archivo Black, texte en Inter 700.
+OBJECTS: terrain, filet, vitres, 4 projecteurs ; 4 joueurs avec une jauge de niveau ; 2 fantômes « ? » ; téléphone WhatsApp (refus, groupe verrouillé « Réservé aux membres », conversation) ;
+         carte membre (design du site) ; icône officielle de l'app « Tennis Padel Luminy » (App Store, Gestion-Sports) + créneaux de jeudi ;
+         formulaire Tally « Réservation padel · Luminy » reconstruit depuis ses vrais champs et son thème ; logo officiel de l'asso.
+SHOTS:   0–4,7     la forêt pousse, le terrain se construit ; « Jeudi · 19 h »
+         4,7–10,2  la moitié vide : 2 fantômes, compteur 2/4, jauges de niveau
+         10,2–15   le téléphone sort de terre : Thomas et Yanis répondent « Pas dispo »
+         15,5–22,8 « Heureusement » : le groupe s'allume mais il est réservé aux membres ; la carte membre touche le téléphone, le cadenas s'ouvre ; 12 € l'année
+         24–26,3   message envoyé, Léa et Hugo répondent, 2/4 → 4/4
+         26,3–29,7 Léa et Hugo sortent de la forêt, même niveau, raquettes levées
+         29,7–34,8 l'app Tennis Padel Luminy : icône, puis créneaux (17h30 complet, 19h libre, 20h30 libre)
+         34,8–38,7 le formulaire Tally se remplit (Alex Martin, 03/12/2026, en semaine, 19h, Court 2) → « Demande envoyée ! »
+         38,7–47,3 Léa et Hugo entrent sur le terrain, 4/4, projecteurs, rally ; bouton « Rejoindre le groupe WhatsApp »
+         47,3–48   la caméra plonge dans la balle → 48–53 logo officiel, @les.padelistes.de.luminy
 BANNED:  vide sombre, lueurs et particules, logo dans un coin, titres qui dérivent après leur arrivée, entrées qui glissent toutes vers le haut.

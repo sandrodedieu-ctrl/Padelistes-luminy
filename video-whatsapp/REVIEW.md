@@ -1,10 +1,10 @@
-# REVIEW — « Il nous manque 2 joueurs »
+# REVIEW — « Il nous manque 2 joueurs » (v2, 53 s)
 
-- Histoire demandée par Sandro : problème réel (2 joueurs de notre niveau manquent), échec des potes, puis le groupe WhatsApp, puis la partie.
-- Voix off générée avec FLORA (ElevenLabs v3, voix « Liam »), en 2 prises puis découpée en 8 phrases avec les silences resserrés.
-  Le « [sighs] » donne un vrai soupir, vérifié au spectre.
-- Les prénoms et les messages WhatsApp (Thomas, Yanis, Léa, Hugo) sont des exemples. Le logo est le fichier officiel envoyé par Sandro, détouré mais pas redessiné.
-- Vérifié : `check` passe sans erreur ; snapshots à 0 · 1,2 · 2,4 · 3,9 · 5,2 · 6,8 · 8,3 · 10,7 · 12,5 · 14,5 · 16,2 · 17,4 · 18,4 · 21,3 · 22,8 · 24,3 · 25,8 · 27,3 · 29,5 · 31,4 · 32,9 · 33,3 · 33,5 · 34,2 · 35 · 35,5 · 36,3 · 38,5 s.
-- Mixage mesuré, pas écouté : musique à 0,42 sous l'intro calme, puis 0,17 sous la voix ; bruitages entre 0,3 et 0,7.
-- Avertissements gardés : `dead_stretch`, faux positif, car les mouvements 3D passent par des variables CSS que l'outil ne détecte pas ; sol de 9200 px, nécessaire pour l'environnement.
-- Plan le plus faible : l'arrivée de Léa et Hugo (23–26 s), où les personnages restent petits. Avec plus de temps : un plan plus serré sur leur jauge de niveau.
+- Ajouts demandés par Sandro : la carte membre qui donne accès au groupe WhatsApp, la réservation (créneaux sur l'appli Tennis Padel Luminy, puis formulaire Tally) et une voix plus française.
+- Voix : Gemini 3.1 Flash TTS via FLORA, en fr-FR natif, voix « Puck ». Une seule prise de 42 s, découpée en 11 morceaux aux silences.
+- Éléments réels : icône de l'app téléchargée depuis l'App Store (« Tennis Padel Luminy » de Gestion-Sports) ; formulaire Tally reconstruit depuis ses vrais blocs (titre, texte, champs, options, bouton « Envoyer ma demande », page « Demande envoyée ! ») et son thème (#1656B8, accent #D9F24A) ; carte membre et logo de l'asso.
+- Inventé pour l'histoire : les prénoms et les messages WhatsApp ; « Alex Martin » dans le formulaire ; la liste des créneaux (illustration, pas une capture de l'app) ; l'écran « Réservé aux membres ».
+- Créneau : jeudi 19 h, qui est un vrai créneau « heures pleines » en semaine dans le formulaire (17h30 / 19h / 20h30).
+- Vérifié : `check` passe sans erreur ; snapshots des moments clés (0,5 · 2,8 · 6,8 · 9,6 · 12,5 · 16,5 · 18,5 · 21,4 · 21,9 · 22,9 · 25,6 · 28 · 31,5 · 34,4 · 36,2 · 37,9 · 39,8 · 41 · 43 · 45,5 · 47,7 · 49 · 51,5 s).
+- Son mesuré, pas écouté : le volume global est normalisé à -15 LUFS après le rendu.
+- Avertissements gardés : `dead_stretch` (faux positif : mouvements 3D pilotés par variables CSS) ; sol de 9200 px (environnement).
