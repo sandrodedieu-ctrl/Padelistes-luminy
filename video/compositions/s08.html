@@ -30,8 +30,8 @@
     </div></div></div></div>
     <div id="s08-ui" class="ui">
       <div id="s08-k" class="clip kicker" data-start="0.25" data-duration="4.45"><span class="in">Jeudi · 18h</span></div>
-      <div id="s08-t" class="clip title" data-start="2.2" data-duration="2.5"><span class="in"><span class="w">Terrain</span><span class="w">réservé</span></span></div>
-      <div id="s08-a" class="clip accent" data-start="3.08" data-duration="1.62"><span class="in"><span class="w">Il</span><span class="w">manque</span><span class="w">2</span><span class="w">joueurs</span></span></div>
+      <div id="s08-t" class="clip title" data-start="1.75" data-duration="2.95"><span class="in"><span class="w">Terrain</span><span class="w">réservé</span></span></div>
+      <div id="s08-a" class="clip accent" data-start="2.77" data-duration="1.93"><span class="in"><span class="w">Il</span><span class="w">manque</span><span class="w">2</span><span class="w">joueurs</span></span></div>
     </div>
     <div id="s08-dim" class="dim"></div>
     <div id="s08-wipe" class="wipe"></div>
@@ -41,9 +41,9 @@
     tl.set("#s08-wipe", { x: -1120 }, 0);
     tl.fromTo("#s08-push", { scale: 1.35, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 4.7, ease: "power1.inOut" }, 0);
     tl.fromTo("#s08-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.25);
-    tl.fromTo("#s08-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.2);
-    tl.fromTo("#s08-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 3.08);
-    tl.to("#s08-hit", { scale: 1.12, duration: 0.16, ease: "expo.out" }, 3.08);
+    tl.fromTo("#s08-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 1.75);
+    tl.fromTo("#s08-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.77);
+    tl.to("#s08-hit", { scale: 1.12, duration: 0.16, ease: "expo.out" }, 2.77);
     tl.to(["#s08-cam", "#s08-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 4.5);
     window.__timelines["s08"] = tl;
   </script>

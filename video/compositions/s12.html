@@ -28,7 +28,7 @@
     </div></div></div></div>
     <div id="s12-ui" class="ui">
       <div id="s12-t" class="clip hero" data-start="0.1" data-duration="3.1"><span class="in">4 / 4</span></div>
-      <div id="s12-a" class="clip accent" data-start="2.2" data-duration="1.0"><span class="in"><span class="w">La</span><span class="w">partie</span><span class="w">commence</span><span class="w">!</span></span></div>
+      <div id="s12-a" class="clip accent" data-start="1.2" data-duration="2.0"><span class="in"><span class="w">La</span><span class="w">partie</span><span class="w">commence</span><span class="w">!</span></span></div>
     </div>
     <div id="s12-dim" class="dim"></div>
     <div id="s12-wipe" class="wipe"></div>
@@ -38,7 +38,7 @@
     tl.set("#s12-wipe", { x: -1120 }, 0);
     tl.fromTo("#s12-push", { scale: 1.9, x: 0, y: 0 }, { scale: 2.1, x: -20, y: 0, duration: 3.2, ease: "power1.inOut" }, 0);
     tl.fromTo("#s12-t .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.1);
-    tl.fromTo("#s12-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.2);
+    tl.fromTo("#s12-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 1.2);
     tl.fromTo(["#s12-cam", "#s12-ui"], { y: 900 }, { y: 0, duration: 0.32, ease: "expo.out" }, 0);
     window.__timelines["s12"] = tl;
   </script>
