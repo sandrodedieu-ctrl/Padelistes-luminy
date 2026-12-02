@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(110% 60% at 50% 40%, #0E3A7A 0%, #071C3D 70%); }
+    #s15-zoom { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    #s15-rig { position: absolute; left: 150px; top: 380px; width: 780px; height: 490px; perspective: 1600px; }
+    #s15-card { position: absolute; inset: 0; border-radius: 36px; overflow: hidden; background: linear-gradient(135deg, #1656B8 0%, #0E3A7A 55%, #071C3D 100%); box-shadow: 0 50px 110px rgba(3,10,24,.75), inset 0 0 0 2px rgba(244,247,251,.18); }
+    #s15-court { position: absolute; right: -60px; bottom: -80px; width: 420px; height: 420px; border: 6px solid rgba(244,247,251,.16); border-radius: 16px; transform: rotate(45deg) skew(-10deg,-10deg); }
+    #s15-ball { position: absolute; right: 56px; top: 56px; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F2FF8A 0%, #D9F24A 45%, #A8C21E 100%); }
+    #s15-asso { position: absolute; left: 52px; top: 52px; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 40px; line-height: 1; color: #F4F7FB; text-transform: uppercase; }
+    #s15-asso span { color: #D9F24A; }
+    #s15-year { position: absolute; left: 52px; top: 160px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 28px; color: #B4C2DA; letter-spacing: .08em; }
+    #s15-label { position: absolute; left: 52px; bottom: 50px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 64px; color: #F4F7FB; }
+    #s15-price { position: absolute; left: 0; width: 1080px; top: 930px; text-align: center; }
+    #s15-price .in { display: inline-block; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 176px; line-height: 1; color: #D9F24A; text-shadow: 0 8px 36px rgba(3,10,24,.8); }
+    #s15-per { position: absolute; left: 0; width: 1080px; top: 1130px; text-align: center; }
+    #s15-per .in { display: inline-block; font-family: "Instrument Serif", serif; font-style: italic; font-size: 72px; color: #F4F7FB; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1080" data-height="1920">
+    <div id="s15-zoom">
+      <div id="s15-rig"><div id="s15-card">
+        <div id="s15-court"></div><div id="s15-ball"></div>
+        <div id="s15-asso">Les Padelistes<br /><span>de Luminy</span></div>
+        <div id="s15-year">SAISON 2026 – 2027</div>
+        <div id="s15-label">Carte membre</div>
+      </div></div>
+      <div id="s15-price" class="clip" data-start="0.95" data-duration="1.05"><span class="in">12 €</span></div>
+      <div id="s15-per" class="clip" data-start="1.15" data-duration="0.85"><span class="in">l'année</span></div>
+    </div>
+    <div id="s15-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s15-wipe", { x: 0 }, { x: 1120, duration: 0.32, ease: "expo.out" }, 0);
+    tl.fromTo("#s15-card", { rotationY: -110, rotationX: 18, scale: 0.8 }, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.05);
+    tl.fromTo("#s15-card", { rotationZ: 0 }, { rotationZ: -3, duration: 1.2, ease: "power1.inOut" }, 0.75);
+    tl.fromTo("#s15-price .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.95);
+    tl.fromTo("#s15-per .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 1.15);
+    tl.to("#s15-zoom", { scale: 2.6, opacity: 0, duration: 0.28, ease: "power3.in" }, 1.72);
+    window.__timelines["s15"] = tl;
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071C3D; }
+    .ui { position: absolute; left: 120px; top: 300px; width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ui > .clip { position: relative; }
+    .in { display: inline-block; transform-origin: 0% 60%; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    .kicker { font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; color: #B4C2DA; text-shadow: 0 3px 14px rgba(3,10,24,.85); }
+    .title { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 84px; line-height: .95; color: #F4F7FB; text-transform: uppercase; text-shadow: 0 4px 22px rgba(3,10,24,.9); }
+    .hero { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 128px; line-height: .92; color: #D9F24A; text-transform: uppercase; text-shadow: 0 6px 30px rgba(3,10,24,.9); }
+    .accent { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 58px; line-height: 1.02; color: #D9F24A; text-transform: uppercase; text-shadow: 0 4px 20px rgba(3,10,24,.95); }
+    .sub { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.05; color: #F4F7FB; text-shadow: 0 3px 16px rgba(3,10,24,.95); }
+    .badge { margin-top: 18px; }
+    .badge .in { background: #D9F24A; color: #071C3D; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; text-transform: uppercase; padding: 18px 30px 16px; border-radius: 999px; box-shadow: 0 12px 40px rgba(3,10,24,.55); transform-origin: 50% 50%; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+    .dim { position: absolute; inset: 0; background: #030A18; opacity: 0; z-index: 29; }
+
+    #s11-cam, #s11-punch, #s11-hit, #s11-push { position: absolute; inset: 0; }
+    #s11-push { transform-origin: 50% 50%; }
+    #s11-punch, #s11-hit { transform-origin: 50% 50%; }
+    #s11-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .bubble { position: absolute; max-width: 560px; padding: 22px 30px; border-radius: 34px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; box-shadow: 0 14px 40px rgba(3,10,24,.5); }
+    .bubble .in { transform-origin: 0% 100%; }
+    #s11-q { right: 192px; top: 320px; background: #D9F24A; color: #071C3D; border-top-right-radius: 8px; }
+    #s11-r1 { left: 120px; top: 560px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
+    #s11-r2 { left: 120px; top: 700px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
+    .bubble b { display: block; font-size: 28px; color: #1656B8; margin-bottom: 4px; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
+    <div id="s11-cam"><div id="s11-punch"><div id="s11-hit"><div id="s11-push">
+      <img id="s11-img" src="assets/img/11-cafet.png" alt="" />
+    </div></div></div></div>
+    <div id="s11-ui" class="ui">
+
+    </div>
+    <div id="s11-q" class="bubble"><span class="in">Qui est chaud jeudi 18h ? Il manque 2 joueurs !</span></div>
+    <div id="s11-r1" class="clip bubble" data-start="0.2" data-duration="1.4"><span class="in"><b>Inès</b>Moi ! Je suis dispo</span></div>
+    <div id="s11-r2" class="clip bubble" data-start="0.55" data-duration="1.05"><span class="in"><b>Tom</b>Go, j'arrive !</span></div>
+    <div id="s11-dim" class="dim"></div>
+    <div id="s11-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s11-wipe", { x: 0 }, 0);
+    tl.fromTo("#s11-push", { scale: 1.7, x: 0, y: 0 }, { scale: 1.8, x: 10, y: 0, duration: 1.6, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s11-wipe", { x: 0 }, { x: 1120, duration: 0.32, ease: "expo.out" }, 0);
+    tl.to(["#s11-cam", "#s11-ui"], { y: -900, duration: 0.2, ease: "power3.in" }, 1.4);
+    tl.fromTo("#s11-q", { y: -60 }, { y: 0, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#s11-r1 .in", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.2);
+    tl.fromTo("#s11-r2 .in", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.55);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

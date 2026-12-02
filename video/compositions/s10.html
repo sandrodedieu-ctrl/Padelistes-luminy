@@ -1,0 +1,51 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 70% at 50% 55%, #1656B8 0%, #0E3A7A 38%, #071C3D 75%); }
+    #s10-head { position: absolute; left: 120px; top: 300px; width: 840px; }
+    #s10-h1 .in { display: inline-block; font-family: "Instrument Serif", serif; font-style: italic; font-size: 76px; color: #F4F7FB; }
+    #s10-h2 .in { display: inline-block; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 60px; line-height: 1; color: #D9F24A; text-transform: uppercase; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    #s10-rig { position: absolute; left: 230px; top: 540px; width: 620px; height: 1240px; perspective: 1800px; }
+    #s10-phone { position: absolute; inset: 0; border-radius: 78px; background: #030A18; padding: 22px; box-shadow: 0 60px 120px rgba(3,10,24,.7), inset 0 0 0 3px #1C2B45; transform: rotateX(10deg) rotateY(-14deg) rotateZ(2deg); }
+    #s10-screen { position: absolute; inset: 22px; border-radius: 58px; overflow: hidden; background: #0B1F3E; }
+    #s10-bar { position: absolute; left: 0; right: 0; top: 0; height: 170px; background: #0E3A7A; display: flex; align-items: flex-end; gap: 22px; padding: 0 34px 26px; }
+    #s10-ava { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F2FF8A 0%, #D9F24A 45%, #A8C21E 100%); flex: none; }
+    #s10-name { font-family: "Inter", sans-serif; font-weight: 700; font-size: 32px; color: #F4F7FB; line-height: 1.15; }
+    #s10-name small { display: block; font-weight: 400; font-size: 28px; color: #B4C2DA; }
+    .msg { position: absolute; max-width: 430px; padding: 20px 26px; border-radius: 30px; font-family: "Inter", sans-serif; font-size: 32px; line-height: 1.2; }
+    #s10-old { left: 30px; top: 220px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
+    #s10-old b { display: block; font-size: 28px; color: #1656B8; margin-bottom: 4px; }
+    #s10-new { right: 30px; top: 380px; background: #D9F24A; color: #071C3D; font-weight: 700; border-top-right-radius: 8px; }
+    #s10-new .in { display: inline-block; transform-origin: 100% 0%; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-head">
+      <div id="s10-h1" class="clip" data-start="0.2" data-duration="4.4"><span class="in">Heureusement…</span></div>
+      <div id="s10-h2" class="clip" data-start="1.3" data-duration="3.3"><span class="in"><span class="w">le</span><span class="w">groupe</span><span class="w">WhatsApp</span><span class="w">de</span><span class="w">l'asso</span></span></div>
+    </div>
+    <div id="s10-rig">
+      <div id="s10-phone">
+        <div id="s10-screen">
+          <div id="s10-bar"><div id="s10-ava"></div><div id="s10-name">Les Padelistes de Luminy<small>groupe · membres de l'asso</small></div></div>
+          <div id="s10-old" class="msg"><b>Léa</b>Photos du dernier tournoi sur l'insta !</div>
+          <div id="s10-new" class="msg clip" data-start="3.84" data-duration="0.76"><span class="in">Qui est chaud jeudi 18h ? Il manque 2 joueurs !</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="s10-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s10-wipe", { x: -1120 }, 0);
+    tl.fromTo("#s10-rig", { y: 900, scale: 0.7 }, { y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo("#s10-rig", { rotation: 0 }, { rotation: -2, duration: 4.0, ease: "power1.inOut" }, 0.55);
+    tl.fromTo("#s10-h1 .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.2);
+    tl.fromTo("#s10-h2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 1.3);
+    tl.fromTo("#s10-new .in", { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.84);
+    tl.fromTo("#s10-wipe", { x: -1120 }, { x: 0, duration: 0.2, ease: "power3.in" }, 4.4);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

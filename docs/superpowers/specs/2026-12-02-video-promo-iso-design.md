@@ -1,6 +1,6 @@
 # Vidéo promo 3D isométrique — Les Padelistes de Luminy
 
-Date : 2026-12-02 · Statut : en attente de validation
+Date : 2026-12-02 · Statut : validé
 
 ## Intention
 
@@ -63,55 +63,60 @@ autour d'une même passion**.
 - Polices : **Archivo** extra-large 800–900 (titres), **Instrument Serif**
   italique (accents), **Inter** (petits textes).
 
-## Script voix off (~115 mots, à ajuster selon la durée réelle)
+## Script voix off (~120 mots, à ajuster selon la durée réelle)
 
-**1 · Découverte (0–16 s)**
-« Le padel, t'as jamais essayé ? Quatre joueurs, une raquette, des vitres… et
-des fous rires. Pas besoin d'être un pro : en dix minutes, tu marques tes
-premiers points. Et la raquette, on te la prête. »
+Ajout validé par Sandro : expliquer **pourquoi le padel est un sport génial**.
 
-**2 · L'histoire (16–39 s)**
-« Jeudi, dix-huit heures. Le terrain est réservé… mais il manque deux joueurs.
-Les potes ? Pas dispo. Heureusement, il y a le groupe WhatsApp des Padelistes de
+**1 · Pourquoi le padel (0–19 s)**
+« Le padel, t'as jamais essayé ? C'est le sport qui explose en ce moment, et
+voilà pourquoi. C'est facile : petit terrain, service à la cuillère, et les
+vitres te donnent une deuxième chance. En dix minutes, tu fais déjà de vrais
+échanges. On joue toujours à quatre : on se dépense, on rigole… et on se fait
+des potes. Et la raquette ? On te la prête. »
+
+**2 · L'histoire (19–40 s)**
+« Jeudi, dix-huit heures. Terrain réservé… mais il manque deux joueurs. Les
+potes ? Pas dispo. Heureusement, il y a le groupe WhatsApp des Padelistes de
 Luminy. Un message… et les réponses tombent. Quatre sur le terrain : la partie
-commence. Et après le match, on refait le monde ensemble. »
+commence ! »
 
-**3 · Appel à l'action (39–50 s)**
-« Partie à sept euros, matériel offert, tournois toute l'année. La carte
-membre : douze euros. Les Padelistes de Luminy… on se voit sur le terrain ! »
+**3 · Appel à l'action (40–50 s)**
+« Partie à sept euros, matériel offert, tournois toute l'année. Carte membre :
+douze euros. Les Padelistes de Luminy… on se voit sur le terrain ! »
 
-## Découpage (~16 plans, format vertical)
+## Découpage (~17 plans, format vertical)
 
-| # | Temps | Plan | Source |
-|---|---|---|---|
-| 1 | 0–3 | Campus de Luminy vu du ciel, calanques derrière. Titre « Le padel, t'as jamais essayé ? » | FLORA |
-| 2 | 3–6 | Terrain de padel vitré, 4 étudiants en plein échange | FLORA |
-| 3 | 6–8 | Balle qui frappe la vitre, joueur qui rit | FLORA |
-| 4 | 8–11 | Débutante qui marque son 1er point, high five | FLORA |
-| 5 | 11–16 | Bord du terrain : on tend une raquette + balles à un nouveau. Badge « Matériel offert » | FLORA |
-| 6 | 16–19 | Amphi / fin de cours, étudiant regarde son téléphone. Texte « Jeudi 18h » | FLORA |
-| 7 | 19–22 | Écran partagé : deux potes « pas dispo » (voiture sur le parking / bibliothèque) | FLORA |
-| 8 | 22–26 | Téléphone 3D, groupe WhatsApp, bulles qui arrivent (son « pop ») | HyperFrames |
-| 9 | 26–29 | Deux étudiants répondent depuis la cafét' | FLORA |
-| 10 | 29–32 | Arrivée au terrain au coucher du soleil, les 4 se saluent | FLORA |
-| 11 | 32–36 | Match sous les projecteurs, smash | FLORA |
-| 12 | 36–39 | Après le match : terrasse, rires, boissons | FLORA |
-| 13 | 39–42 | Tournoi de l'asso : plusieurs terrains, public, banderole | FLORA |
-| 14 | 42–45 | Cartes de prix animées : 7 € · matériel offert · tournois | HyperFrames |
-| 15 | 45–48 | Carte membre 12 €/an (reprise du design du site) | HyperFrames |
-| 16 | 48–50 | Logo « Les Padelistes de Luminy » + « On se voit sur le terrain ? » + @Instagram | HyperFrames |
+| # | Temps | Plan | Texte à l'écran | Source |
+|---|---|---|---|---|
+| 1 | 0–3 | Campus de Luminy vu du ciel, calanques derrière | « Le padel, t'as jamais essayé ? » | FLORA |
+| 2 | 3–6 | Terrain vitré, 4 étudiants en plein échange | « Le sport qui explose » | FLORA |
+| 3 | 6–9 | Service à la cuillère sur le petit terrain | « Facile » | FLORA |
+| 4 | 9–12 | Balle qui rebondit sur la vitre, reprise par un joueur | « 2e chance » | FLORA |
+| 5 | 12–14 | Débutante qui marque, high five | « 10 min pour jouer » | FLORA |
+| 6 | 14–17 | Après le match, 4 potes rient en terrasse | « À 4, toujours » | FLORA |
+| 7 | 17–19 | On tend raquette + balles à un nouveau | « Matériel offert » | FLORA |
+| 8 | 19–22 | Fin de cours en amphi, étudiant sur son téléphone | « Jeudi 18h » | FLORA |
+| 9 | 22–25 | Écran partagé : un pote en voiture sur le parking, une à la BU | « Pas dispo » ×2 | FLORA |
+| 10 | 25–29 | Téléphone 3D, groupe WhatsApp, bulles qui arrivent | messages | HyperFrames |
+| 11 | 29–32 | Deux étudiants répondent depuis la cafét' | « Dispo ! » | FLORA |
+| 12 | 32–35 | Arrivée au terrain au coucher du soleil, les 4 se saluent | « 4 sur le terrain » | FLORA |
+| 13 | 35–40 | Match sous les projecteurs, smash | — | FLORA |
+| 14 | 40–43 | Tournoi de l'asso : plusieurs terrains, public | « Tournois toute l'année » | FLORA |
+| 15 | 43–46 | Cartes animées : 7 € · matériel offert · tournois | prix | HyperFrames |
+| 16 | 46–48 | Carte membre 12 €/an (design du site) | « 12 € l'année » | HyperFrames |
+| 17 | 48–50 | Logo + « On se voit sur le terrain ? » + @Instagram | fin | HyperFrames |
 
 ## Production
 
-**Images (FLORA)** — 12 décors, format vertical 9:16.
+**Images (FLORA)** — 13 décors, format vertical 9:16.
 - Style commun dans chaque prompt : *rendu 3D isométrique façon diorama, vue en
   plongée à 45°, personnages réalistes aux proportions humaines, lumière douce
   du sud de la France, palette navy / bleu terrain / jaune balle, effet
   tilt-shift léger, sans texte dans l'image*.
 - Le plan 2, une fois validé, sert d'image de référence (images-to-image) pour
   les suivants, afin de garder le même style.
-- Modèle : Nano Banana 2.1 (~0,05 $ l'image). Budget : 12 images + ~10
-  recommencées ≈ 1,10 $.
+- Modèle : Nano Banana 2.1 (~0,05 $ l'image). Budget : 13 images + ~10
+  recommencées ≈ 1,20 $.
 
 **Voix (FLORA)** — nouvelle voix off FR à partir du script ci-dessus. On
 l'écoute et on ajuste le texte si elle dépasse 50 s.
@@ -126,7 +131,7 @@ bruitages : échange de balles, whoosh, notif « pop », montée + impact.
   balle, flash jaune balle).
 - Textes en typographie animée (mots qui arrivent un par un) aux polices du site.
 - Balle de padel animée qui traverse certains plans pour relier les scènes.
-- Plans 8, 14, 15, 16 entièrement en motion design (pas d'image IA).
+- Plans 10, 15, 16, 17 entièrement en motion design (pas d'image IA).
 
 **Livrable** — MP4 1080×1920, 30 i/s, H.264 + AAC, 48–52 s. Envoyé à Sandro ;
 le code source HyperFrames est rangé dans `video/` dans le repo (le MP4 n'est

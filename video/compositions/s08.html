@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071C3D; }
+    .ui { position: absolute; left: 120px; top: 300px; width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ui > .clip { position: relative; }
+    .in { display: inline-block; transform-origin: 0% 60%; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    .kicker { font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; color: #B4C2DA; text-shadow: 0 3px 14px rgba(3,10,24,.85); }
+    .title { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 84px; line-height: .95; color: #F4F7FB; text-transform: uppercase; text-shadow: 0 4px 22px rgba(3,10,24,.9); }
+    .hero { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 128px; line-height: .92; color: #D9F24A; text-transform: uppercase; text-shadow: 0 6px 30px rgba(3,10,24,.9); }
+    .accent { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 58px; line-height: 1.02; color: #D9F24A; text-transform: uppercase; text-shadow: 0 4px 20px rgba(3,10,24,.95); }
+    .sub { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.05; color: #F4F7FB; text-shadow: 0 3px 16px rgba(3,10,24,.95); }
+    .badge { margin-top: 18px; }
+    .badge .in { background: #D9F24A; color: #071C3D; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; text-transform: uppercase; padding: 18px 30px 16px; border-radius: 999px; box-shadow: 0 12px 40px rgba(3,10,24,.55); transform-origin: 50% 50%; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+    .dim { position: absolute; inset: 0; background: #030A18; opacity: 0; z-index: 29; }
+
+    #s08-cam, #s08-punch, #s08-hit, #s08-push { position: absolute; inset: 0; }
+    #s08-push { transform-origin: 58% 52%; }
+    #s08-punch, #s08-hit { transform-origin: 50% 50%; }
+    #s08-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s08-k .in { background: rgba(3,10,24,.78); color: #F4F7FB; padding: 8px 22px 10px; border-radius: 14px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div id="s08-cam"><div id="s08-punch"><div id="s08-hit"><div id="s08-push">
+      <img id="s08-img" src="assets/img/08-amphi.png" alt="" />
+    </div></div></div></div>
+    <div id="s08-ui" class="ui">
+      <div id="s08-k" class="clip kicker" data-start="0.2" data-duration="4.6"><span class="in">Jeudi · 18h</span></div>
+      <div id="s08-t" class="clip title" data-start="2.1" data-duration="2.7"><span class="in"><span class="w">Terrain</span><span class="w">réservé</span></span></div>
+      <div id="s08-a" class="clip accent" data-start="3.6" data-duration="1.2"><span class="in"><span class="w">Il</span><span class="w">manque</span><span class="w">2</span><span class="w">joueurs</span></span></div>
+    </div>
+    <div id="s08-dim" class="dim"></div>
+    <div id="s08-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s08-wipe", { x: -1120 }, 0);
+    tl.fromTo("#s08-push", { scale: 1.35, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 4.8, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s08-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.2);
+    tl.fromTo("#s08-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.1);
+    tl.fromTo("#s08-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 3.6);
+    tl.to("#s08-hit", { scale: 1.12, duration: 0.16, ease: "expo.out" }, 3.6);
+    tl.to(["#s08-cam", "#s08-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 4.6);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>
