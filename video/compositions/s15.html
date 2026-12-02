@@ -26,8 +26,8 @@
         <div id="s15-year">SAISON 2026 – 2027</div>
         <div id="s15-label">Carte membre</div>
       </div></div>
-      <div id="s15-price" class="clip" data-start="0.95" data-duration="1.05"><span class="in">12 €</span></div>
-      <div id="s15-per" class="clip" data-start="1.15" data-duration="0.85"><span class="in">l'année</span></div>
+      <div id="s15-price" class="clip" data-start="0.75" data-duration="1.35"><span class="in">12 €</span></div>
+      <div id="s15-per" class="clip" data-start="0.95" data-duration="1.15"><span class="in">l'année</span></div>
     </div>
     <div id="s15-wipe" class="wipe"></div>
   </div>
@@ -35,10 +35,10 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s15-wipe", { x: 0 }, { x: 1120, duration: 0.32, ease: "expo.out" }, 0);
     tl.fromTo("#s15-card", { rotationY: -110, rotationX: 18, scale: 0.8 }, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 0.05);
-    tl.fromTo("#s15-card", { rotationZ: 0 }, { rotationZ: -3, duration: 1.2, ease: "power1.inOut" }, 0.75);
-    tl.fromTo("#s15-price .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.95);
-    tl.fromTo("#s15-per .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 1.15);
-    tl.to("#s15-zoom", { scale: 2.6, opacity: 0, duration: 0.28, ease: "power3.in" }, 1.72);
+    tl.fromTo("#s15-card", { rotationZ: 0 }, { rotationZ: -3, duration: 1.1, ease: "power1.inOut" }, 0.75);
+    tl.fromTo("#s15-price .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.75);
+    tl.fromTo("#s15-per .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.95);
+    tl.to("#s15-zoom", { scale: 2.6, opacity: 0, duration: 0.28, ease: "power3.in" }, 1.82);
     window.__timelines["s15"] = tl;
   </script>
 </template>

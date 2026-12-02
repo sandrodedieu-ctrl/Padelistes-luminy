@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071C3D; }
+    .ui { position: absolute; left: 120px; top: 300px; width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ui > .clip { position: relative; }
+    .in { display: inline-block; transform-origin: 0% 60%; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    .kicker { font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; color: #B4C2DA; text-shadow: 0 3px 14px rgba(3,10,24,.85); }
+    .title { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 84px; line-height: .95; color: #F4F7FB; text-transform: uppercase; text-shadow: 0 4px 22px rgba(3,10,24,.9); }
+    .hero { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 128px; line-height: .92; color: #D9F24A; text-transform: uppercase; text-shadow: 0 6px 30px rgba(3,10,24,.9); }
+    .accent { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 58px; line-height: 1.02; color: #D9F24A; text-transform: uppercase; text-shadow: 0 4px 20px rgba(3,10,24,.95); }
+    .sub { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.05; color: #F4F7FB; text-shadow: 0 3px 16px rgba(3,10,24,.95); }
+    .badge { margin-top: 18px; }
+    .badge .in { background: #D9F24A; color: #071C3D; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; text-transform: uppercase; padding: 18px 30px 16px; border-radius: 999px; box-shadow: 0 12px 40px rgba(3,10,24,.55); transform-origin: 50% 50%; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+    .dim { position: absolute; inset: 0; background: #030A18; opacity: 0; z-index: 29; }
+
+    #p04-cam, #p04-punch, #p04-hit, #p04-push { position: absolute; inset: 0; }
+    #p04-push { transform-origin: 50% 50%; }
+    #p04-punch, #p04-hit { transform-origin: 50% 50%; }
+    #p04-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p04-ball { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; opacity: 0; z-index: 6;
+      background: radial-gradient(circle at 34% 32%, #F6FFA8 0%, #D9F24A 42%, #9DB61A 100%); box-shadow: 0 0 26px rgba(217,242,74,.6); }
+  </style>
+  <div id="root" data-composition-id="p04" data-width="1080" data-height="1920">
+    <div id="p04-cam"><div id="p04-punch"><div id="p04-hit"><div id="p04-push">
+      <img id="p04-img" src="assets/img/v-volees.png" alt="" />
+    </div></div></div></div>
+    <div id="p04-ui" class="ui">
+      <div id="p04-k" class="clip kicker" data-start="0.1" data-duration="3.6"><span class="in">Raison n°3</span></div>
+      <div id="p04-t" class="clip title" data-start="0.14" data-duration="3.56"><span class="in"><span class="w">Et</span><span class="w">le</span><span class="w">plus</span><span class="w">fun</span><span class="w">?</span></span></div>
+      <div id="p04-a" class="clip accent" data-start="1.07" data-duration="2.63"><span class="in"><span class="w">Les</span><span class="w">volées</span><span class="w">au</span><span class="w">filet</span></span></div>
+      <div id="p04-b" class="clip sub" data-start="2.0" data-duration="1.7"><span class="in">à 100 à l&#x27;heure</span></div>
+    </div>
+    <div id="p04-ball"></div>
+    <div id="p04-dim" class="dim"></div>
+    <div id="p04-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#p04-wipe", { x: 0 }, 0);
+    tl.fromTo("#p04-push", { scale: 1.25, x: 0, y: 0 }, { scale: 1.4, x: 0, y: 0, duration: 3.7, ease: "power1.inOut" }, 0);
+    tl.fromTo("#p04-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.1);
+    tl.fromTo("#p04-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.14);
+    tl.fromTo("#p04-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 1.07);
+    tl.fromTo("#p04-b .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 2.0);
+    tl.fromTo("#p04-wipe", { x: 0 }, { x: 1120, duration: 0.32, ease: "expo.out" }, 0);
+    tl.to(["#p04-cam", "#p04-ui"], { y: -900, duration: 0.2, ease: "power3.in" }, 3.5);
+    tl.set("#p04-hit", { x: 0 }, 0);
+    tl.set("#p04-ball", { x: 300, y: 1100, opacity: 0 }, 0);
+    tl.set("#p04-ball", { opacity: 1 }, 1.0);
+    tl.fromTo("#p04-ball", { x: 300, y: 1100 }, { x: 800, y: 980, duration: 0.35, ease: "none" }, 1.0);
+    tl.fromTo("#p04-hit", { x: -14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 1.0);
+    tl.fromTo("#p04-ball", { x: 800, y: 980 }, { x: 320, y: 1010, duration: 0.35, ease: "none" }, 1.35);
+    tl.fromTo("#p04-hit", { x: 14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 1.35);
+    tl.fromTo("#p04-ball", { x: 320, y: 1010 }, { x: 780, y: 1120, duration: 0.35, ease: "none" }, 1.7);
+    tl.fromTo("#p04-hit", { x: -14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 1.7);
+    tl.fromTo("#p04-ball", { x: 780, y: 1120 }, { x: 330, y: 990, duration: 0.35, ease: "none" }, 2.05);
+    tl.fromTo("#p04-hit", { x: 14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 2.05);
+    tl.fromTo("#p04-ball", { x: 330, y: 990 }, { x: 790, y: 1040, duration: 0.35, ease: "none" }, 2.4);
+    tl.fromTo("#p04-hit", { x: -14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 2.4);
+    tl.fromTo("#p04-ball", { x: 790, y: 1040 }, { x: 300, y: 1100, duration: 0.35, ease: "none" }, 2.75);
+    tl.fromTo("#p04-hit", { x: 14 }, { x: 0, duration: 0.3, ease: "expo.out" }, 2.75);
+    tl.set("#p04-ball", { opacity: 0 }, 3.1);
+    window.__timelines["p04"] = tl;
+  </script>
+</template>

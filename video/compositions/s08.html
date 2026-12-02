@@ -21,6 +21,7 @@
     #s08-push { transform-origin: 58% 52%; }
     #s08-punch, #s08-hit { transform-origin: 50% 50%; }
     #s08-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #s08-k { margin-bottom: 18px; }
     #s08-k .in { background: rgba(3,10,24,.78); color: #F4F7FB; padding: 8px 22px 10px; border-radius: 14px; }
   </style>
   <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
@@ -28,9 +29,9 @@
       <img id="s08-img" src="assets/img/08-amphi.png" alt="" />
     </div></div></div></div>
     <div id="s08-ui" class="ui">
-      <div id="s08-k" class="clip kicker" data-start="0.2" data-duration="4.6"><span class="in">Jeudi · 18h</span></div>
-      <div id="s08-t" class="clip title" data-start="2.1" data-duration="2.7"><span class="in"><span class="w">Terrain</span><span class="w">réservé</span></span></div>
-      <div id="s08-a" class="clip accent" data-start="3.6" data-duration="1.2"><span class="in"><span class="w">Il</span><span class="w">manque</span><span class="w">2</span><span class="w">joueurs</span></span></div>
+      <div id="s08-k" class="clip kicker" data-start="0.25" data-duration="4.45"><span class="in">Jeudi · 18h</span></div>
+      <div id="s08-t" class="clip title" data-start="2.2" data-duration="2.5"><span class="in"><span class="w">Terrain</span><span class="w">réservé</span></span></div>
+      <div id="s08-a" class="clip accent" data-start="3.08" data-duration="1.62"><span class="in"><span class="w">Il</span><span class="w">manque</span><span class="w">2</span><span class="w">joueurs</span></span></div>
     </div>
     <div id="s08-dim" class="dim"></div>
     <div id="s08-wipe" class="wipe"></div>
@@ -38,12 +39,12 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.set("#s08-wipe", { x: -1120 }, 0);
-    tl.fromTo("#s08-push", { scale: 1.35, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 4.8, ease: "power1.inOut" }, 0);
-    tl.fromTo("#s08-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.2);
-    tl.fromTo("#s08-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.1);
-    tl.fromTo("#s08-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 3.6);
-    tl.to("#s08-hit", { scale: 1.12, duration: 0.16, ease: "expo.out" }, 3.6);
-    tl.to(["#s08-cam", "#s08-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 4.6);
+    tl.fromTo("#s08-push", { scale: 1.35, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 4.7, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s08-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.25);
+    tl.fromTo("#s08-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 2.2);
+    tl.fromTo("#s08-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 3.08);
+    tl.to("#s08-hit", { scale: 1.12, duration: 0.16, ease: "expo.out" }, 3.08);
+    tl.to(["#s08-cam", "#s08-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 4.5);
     window.__timelines["s08"] = tl;
   </script>
 </template>

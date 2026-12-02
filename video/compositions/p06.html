@@ -17,28 +17,32 @@
     .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
     .dim { position: absolute; inset: 0; background: #030A18; opacity: 0; z-index: 29; }
 
-    #s01-cam, #s01-punch, #s01-hit, #s01-push { position: absolute; inset: 0; }
-    #s01-push { transform-origin: 54% 58%; }
-    #s01-punch, #s01-hit { transform-origin: 50% 50%; }
-    #s01-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p06-cam, #p06-punch, #p06-hit, #p06-push { position: absolute; inset: 0; }
+    #p06-push { transform-origin: 55% 50%; }
+    #p06-punch, #p06-hit { transform-origin: 50% 50%; }
+    #p06-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
   </style>
-  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
-    <div id="s01-cam"><div id="s01-punch"><div id="s01-hit"><div id="s01-push">
-      <img id="s01-img" src="assets/img/01-campus.png" alt="" />
+  <div id="root" data-composition-id="p06" data-width="1080" data-height="1920">
+    <div id="p06-cam"><div id="p06-punch"><div id="p06-hit"><div id="p06-push">
+      <img id="p06-img" src="assets/img/07-raquette.png" alt="" />
     </div></div></div></div>
-    <div id="s01-ui" class="ui">
-      <div id="s01-k" class="clip kicker" data-start="0" data-duration="2.4"><span class="in">Campus de Luminy</span></div>
-      <div id="s01-t" class="clip title" data-start="0" data-duration="2.4"><span class="in">Le padel,</span></div>
-      <div id="s01-a" class="clip accent" data-start="0" data-duration="2.4"><span class="in">t&#x27;as jamais essayé ?</span></div>
+    <div id="p06-ui" class="ui">
+      <div id="p06-t" class="clip title" data-start="0.19" data-duration="2.21"><span class="in"><span class="w">La</span><span class="w">raquette</span><span class="w">?</span></span></div>
+      <div id="p06-a" class="clip accent" data-start="0.82" data-duration="1.58"><span class="in"><span class="w">On</span><span class="w">te</span><span class="w">la</span><span class="w">prête</span></span></div>
+      <div id="p06-p" class="clip badge" data-start="1.05" data-duration="1.35"><span class="in">Matériel offert</span></div>
     </div>
-    <div id="s01-dim" class="dim"></div>
-    <div id="s01-wipe" class="wipe"></div>
+    <div id="p06-dim" class="dim"></div>
+    <div id="p06-wipe" class="wipe"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.set("#s01-wipe", { x: -1120 }, 0);
-    tl.fromTo("#s01-push", { scale: 1.15, x: 0, y: 0 }, { scale: 1.38, x: 0, y: -30, duration: 2.4, ease: "power1.inOut" }, 0);
-    tl.to(["#s01-cam", "#s01-ui"], { y: -900, duration: 0.2, ease: "power3.in" }, 2.2);
-    window.__timelines["s01"] = tl;
+    tl.set("#p06-wipe", { x: -1120 }, 0);
+    tl.fromTo("#p06-push", { scale: 1.7, x: 0, y: 0 }, { scale: 1.85, x: -15, y: 0, duration: 2.4, ease: "power1.inOut" }, 0);
+    tl.fromTo("#p06-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.19);
+    tl.fromTo("#p06-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.82);
+    tl.fromTo("#p06-p .in", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "expo.out" }, 1.05);
+    tl.fromTo(["#p06-cam", "#p06-ui"], { x: 900 }, { x: 0, duration: 0.32, ease: "expo.out" }, 0);
+    tl.to("#p06-dim", { opacity: 0.45, duration: 0.1, ease: "none" }, 2.3);
+    window.__timelines["p06"] = tl;
   </script>
 </template>

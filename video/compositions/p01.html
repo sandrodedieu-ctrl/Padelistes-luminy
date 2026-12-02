@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071C3D; }
+    .lvl { position: absolute; inset: 0; }
+    .lvl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p01-a { transform-origin: 54% 59%; }
+    #p01-b { transform-origin: 55% 55%; opacity: 0; }
+    #p01-c { transform-origin: 50% 48.5%; opacity: 0; }
+    .ui { position: absolute; left: 120px; top: 300px; width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; z-index: 5; }
+    .in { display: inline-block; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    .kicker { font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; color: #B4C2DA; text-shadow: 0 3px 14px rgba(3,10,24,.85); }
+    .title { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 96px; line-height: .95; color: #F4F7FB; text-transform: uppercase; text-shadow: 0 4px 22px rgba(3,10,24,.9); }
+    .accent { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 60px; line-height: 1.02; color: #D9F24A; text-transform: uppercase; text-shadow: 0 4px 20px rgba(3,10,24,.95); }
+  </style>
+  <div id="root" data-composition-id="p01" data-width="1080" data-height="1920">
+    <div id="p01-a" class="lvl"><img src="assets/img/01-campus.png" alt="" /></div>
+    <div id="p01-b" class="lvl"><img src="assets/img/01b-campus-proche.png" alt="" /></div>
+    <div id="p01-c" class="lvl"><img src="assets/img/02-terrain.png" alt="" /></div>
+    <div id="p01-ui" class="ui">
+      <div id="p01-k" class="clip kicker" data-start="0" data-duration="3.3"><span class="in">Campus de Luminy</span></div>
+      <div id="p01-t" class="clip title" data-start="0" data-duration="3.3"><span class="in">Le padel…</span></div>
+      <div id="p01-q" class="clip accent" data-start="1.74" data-duration="1.56"><span class="in"><span class="w">pourquoi</span><span class="w">tout</span><span class="w">le</span><span class="w">monde</span><span class="w">en</span><span class="w">parle</span><span class="w">?</span></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Plongée continue : campus vu du ciel → campus de plus près → terrain de padel.
+    tl.fromTo("#p01-a", { scale: 1, x: 0, y: 0 }, { scale: 3.2, x: -43, y: -173, duration: 1.5, ease: "power2.in" }, 0);
+    tl.fromTo("#p01-b", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 1.25);
+    tl.fromTo("#p01-b", { scale: 0.74, x: -54, y: -96 }, { scale: 1.95, x: -54, y: -96, duration: 1.25, ease: "none" }, 1.25);
+    tl.fromTo("#p01-c", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "none" }, 2.25);
+    tl.fromTo("#p01-c", { scale: 1.25 }, { scale: 1.7, duration: 1.05, ease: "expo.out" }, 2.25);
+    tl.fromTo("#p01-q .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" }, 1.74);
+    tl.to("#p01-ui", { opacity: 0, duration: 0.16, ease: "power2.in" }, 3.12);
+    window.__timelines["p01"] = tl;
+  </script>
+</template>

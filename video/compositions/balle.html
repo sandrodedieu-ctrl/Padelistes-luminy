@@ -11,12 +11,11 @@
     const tl = gsap.timeline({ paused: true });
     // Une balle relie les scènes : elle traverse l'écran dans le sens de chaque transition.
     const vols = [
-      { t: 2.12, from: [180, 1700], to: [920, -120], d: 0.34 },
-      { t: 8.36, from: [1180, 1000], to: [-120, 760], d: 0.3 },
-      { t: 14.08, from: [260, 1800], to: [860, -120], d: 0.3 },
-      { t: 18.66, from: [1180, 700], to: [-120, 980], d: 0.3 },
-      { t: 37.5, from: [820, -100], to: [380, 2020], d: 0.26 },
-      { t: 43.52, from: [-100, 1500], to: [1180, 600], d: 0.32 },
+      { t: 7.14, from: [1180, 1000], to: [-120, 760], d: 0.3 },
+      { t: 13.34, from: [260, 1800], to: [860, -120], d: 0.3 },
+      { t: 16.74, from: [1180, 700], to: [-120, 980], d: 0.3 },
+      { t: 35.05, from: [820, -100], to: [380, 2020], d: 0.26 },
+      { t: 41.14, from: [-100, 1500], to: [1180, 600], d: 0.32 },
     ];
     tl.set("#balle-b", { x: -200, y: -200, opacity: 0 }, 0);
     vols.forEach((v) => {
