@@ -23,15 +23,15 @@
   </style>
   <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
     <div id="s10-head">
-      <div id="s10-h1" class="clip" data-start="0.13" data-duration="3.77"><span class="in">Heureusement…</span></div>
-      <div id="s10-h2" class="clip" data-start="1.5" data-duration="2.4"><span class="in"><span class="w">le</span><span class="w">groupe</span><span class="w">WhatsApp</span><span class="w">de</span><span class="w">l'asso</span></span></div>
+      <div id="s10-h1" class="clip" data-start="0.2" data-duration="4.5"><span class="in">Heureusement…</span></div>
+      <div id="s10-h2" class="clip" data-start="1.04" data-duration="3.66"><span class="in"><span class="w">le</span><span class="w">groupe</span><span class="w">WhatsApp</span><span class="w">de</span><span class="w">l'asso</span></span></div>
     </div>
     <div id="s10-rig">
       <div id="s10-phone">
         <div id="s10-screen">
           <div id="s10-bar"><div id="s10-ava"></div><div id="s10-name">Les Padelistes de Luminy<small>groupe · membres de l'asso</small></div></div>
           <div id="s10-old" class="msg"><b>Léa</b>Photos du dernier tournoi sur l'insta !</div>
-          <div id="s10-new" class="msg clip" data-start="3.3" data-duration="0.6"><span class="in">Qui est chaud jeudi 18h ? Il manque 2 joueurs !</span></div>
+          <div id="s10-new" class="msg clip" data-start="3.85" data-duration="0.85"><span class="in">Qui est chaud jeudi midi ? On cherche 2 joueurs de notre niveau !</span></div>
         </div>
       </div>
     </div>
@@ -41,11 +41,11 @@
     const tl = gsap.timeline({ paused: true });
     tl.set("#s10-wipe", { x: -1120 }, 0);
     tl.fromTo("#s10-rig", { y: 900, scale: 0.7 }, { y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 0);
-    tl.fromTo("#s10-rig", { rotation: 0 }, { rotation: -2, duration: 3.3, ease: "power1.inOut" }, 0.55);
-    tl.fromTo("#s10-h1 .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.13);
-    tl.fromTo("#s10-h2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 1.5);
-    tl.fromTo("#s10-new .in", { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.3);
-    tl.fromTo("#s10-wipe", { x: -1120 }, { x: 0, duration: 0.2, ease: "power3.in" }, 3.7);
+    tl.fromTo("#s10-rig", { rotation: 0 }, { rotation: -2, duration: 4.1, ease: "power1.inOut" }, 0.55);
+    tl.fromTo("#s10-h1 .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.2);
+    tl.fromTo("#s10-h2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 1.04);
+    tl.fromTo("#s10-new .in", { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.85);
+    tl.fromTo("#s10-wipe", { x: -1120 }, { x: 0, duration: 0.2, ease: "power3.in" }, 4.5);
     window.__timelines["s10"] = tl;
   </script>
 </template>

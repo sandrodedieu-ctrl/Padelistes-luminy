@@ -1,0 +1,121 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 70% at 50% 55%, #1656B8 0%, #0E3A7A 38%, #071C3D 75%); }
+    .in { display: inline-block; }
+    #rv-head { position: absolute; left: 120px; top: 300px; width: 780px; }
+    #rv-k .in { font-family: "Instrument Serif", serif; font-style: italic; font-size: 60px; color: #B4C2DA; }
+    #rv-t .in { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 58px; line-height: 1; color: #F4F7FB; text-transform: uppercase; }
+    #rv-steps { position: absolute; left: 130px; top: 545px; width: 748px; height: 70px; }
+    #rv-line { position: absolute; left: 35px; right: 35px; top: 33px; height: 4px; background: rgba(244,247,251,.2); }
+    #rv-fill { position: absolute; left: 35px; top: 33px; width: 678px; height: 4px; background: #D9F24A; transform-origin: 0 50%; }
+    .rv-dot { position: absolute; top: 0; width: 70px; height: 70px; border-radius: 50%; background: #0E3A7A; border: 4px solid rgba(244,247,251,.35); color: #F4F7FB; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+    #rv-d1 { left: 0; } #rv-d2 { left: 339px; } #rv-d3 { left: 678px; }
+    .rv-dot .on { position: absolute; inset: -4px; border-radius: 50%; background: #D9F24A; color: #071C3D; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .rv-card { position: absolute; left: 130px; top: 660px; width: 748px; }
+    .rv-lab { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 44px; line-height: 1.05; color: #D9F24A; text-transform: uppercase; }
+    .rv-sub { font-family: "Inter", sans-serif; font-weight: 600; font-size: 34px; color: #B4C2DA; margin-top: 8px; }
+    .rv-panel { margin-top: 26px; background: #F4F7FB; border-radius: 34px; padding: 30px; box-shadow: 0 30px 80px rgba(3,10,24,.55); }
+    #rv-grid { display: grid; grid-template-columns: 118px repeat(4, 1fr); gap: 12px; }
+    .rv-ch { font-family: "Inter", sans-serif; font-weight: 700; font-size: 32px; color: #0E3A7A; text-align: center; }
+    .rv-h { font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px; color: #071C3D; display: flex; align-items: center; }
+    .rv-cell { height: 100px; border-radius: 18px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+    .rv-cell.taken { background: #C9D3E3; color: #6B7A93; }
+    .rv-cell.free { background: #FFFFFF; color: #1656B8; border: 3px solid #1656B8; }
+    #rv-pick { transform-origin: 50% 50%; }
+    .rv-f { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #D5DDEA; padding: 26px 6px; font-family: "Inter", sans-serif; font-size: 40px; }
+    .rv-fl { color: #6B7A93; font-weight: 600; }
+    .rv-fv { color: #071C3D; font-weight: 700; }
+    #rv-btn { margin-top: 26px; background: #1656B8; color: #F4F7FB; border-radius: 999px; text-align: center; padding: 28px; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 34px; text-transform: uppercase; transform-origin: 50% 50%; }
+    #rv-num { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 72px; color: #F4F7FB; margin-top: 18px; letter-spacing: .02em; }
+    .rv-bub { position: relative; max-width: 560px; padding: 22px 28px; border-radius: 30px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.15; margin-top: 30px; box-shadow: 0 14px 40px rgba(3,10,24,.45); transform-origin: 100% 0%; }
+    #rv-b1 { margin-left: auto; background: #D9F24A; color: #071C3D; border-top-right-radius: 8px; }
+    #rv-b2 { background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; transform-origin: 0% 0%; }
+  </style>
+  <div id="root" data-composition-id="rv" data-width="1080" data-height="1920">
+    <div id="rv-head">
+      <div id="rv-k" class="clip" data-start="0.25" data-duration="10.85"><span class="in">Reste le terrain…</span></div>
+      <div id="rv-t" class="clip" data-start="0.6" data-duration="10.5"><span class="in">Réserve en 3 étapes</span></div>
+    </div>
+    <div id="rv-steps">
+      <div id="rv-line"></div><div id="rv-fill"></div>
+      <div id="rv-d1" class="rv-dot">1<div class="on" id="rv-on1">1</div></div>
+      <div id="rv-d2" class="rv-dot">2<div class="on" id="rv-on2">2</div></div>
+      <div id="rv-d3" class="rv-dot">3<div class="on" id="rv-on3">3</div></div>
+    </div>
+    <div id="rv-s1" class="clip rv-card" data-start="1.2" data-duration="3.4">
+      <div class="rv-lab">Regarde les créneaux libres</div>
+      <div class="rv-sub">Appli Tennis Padel Luminy · onglet Padel</div>
+      <div class="rv-panel">
+        <div id="rv-grid">
+            <div class="rv-ch" style="text-align:left">Jeudi</div><div class="rv-ch">C1</div><div class="rv-ch">C2</div><div class="rv-ch">C3</div><div class="rv-ch">C4</div>
+            <div class="rv-h">10h30</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-cell free">Libre</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-cell free">Libre</div>
+            <div class="rv-h">12h</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-cell free" id="rv-pick">Libre</div>
+            <div class="rv-cell free">Libre</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-h">14h</div>
+            <div class="rv-cell free">Libre</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-cell taken">Pris</div>
+            <div class="rv-cell free">Libre</div>
+        </div>
+      </div>
+    </div>
+    <div id="rv-s2" class="clip rv-card" data-start="4.6" data-duration="2.8">
+      <div class="rv-lab">Fais ta demande</div>
+      <div class="rv-sub">Formulaire de réservation de l'asso</div>
+      <div class="rv-panel">
+            <div class="rv-f"><span class="rv-fl">Nom</span><span class="rv-fv" id="rv-fv0">Inès</span></div>
+            <div class="rv-f"><span class="rv-fl">Jour</span><span class="rv-fv" id="rv-fv1">Jeudi</span></div>
+            <div class="rv-f"><span class="rv-fl">Heure</span><span class="rv-fv" id="rv-fv2">12h</span></div>
+            <div class="rv-f"><span class="rv-fl">Court</span><span class="rv-fv" id="rv-fv3">Court 2</span></div>
+        <div id="rv-btn">Envoyer ma demande</div>
+      </div>
+    </div>
+    <div id="rv-s3" class="clip rv-card" data-start="7.4" data-duration="3.7">
+      <div class="rv-lab">Envoie un message au</div>
+      <div id="rv-num">06 82 69 23 56</div>
+      <div id="rv-b1" class="rv-bub">Demande envoyée : jeudi 12h, court 2</div>
+      <div id="rv-b2" class="rv-bub">C'est réservé ✓</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rv-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.25);
+    tl.fromTo("#rv-t .in", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.6);
+    tl.fromTo("#rv-steps", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.55);
+    tl.set("#rv-fill", { scaleX: 0 }, 0);
+    tl.fromTo("#rv-on1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.2);
+    tl.to("#rv-fill", { scaleX: 0.5, duration: 0.4, ease: "power2.inOut" }, 4.4);
+    tl.fromTo("#rv-on2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 4.6);
+    tl.to("#rv-fill", { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 7.2);
+    tl.fromTo("#rv-on3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 7.4);
+    // étape 1 : la grille arrive, puis le créneau jeudi 12h · court 2 s'allume
+    tl.fromTo("#rv-s1", { x: 900 }, { x: 0, duration: 0.4, ease: "expo.out" }, 1.2);
+    tl.fromTo("#rv-grid .rv-cell", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.03, ease: "back.out(1.6)" }, 1.4);
+    tl.to("#rv-pick", { backgroundColor: "#D9F24A", borderColor: "#D9F24A", color: "#071C3D", scale: 1.12, duration: 0.25, ease: "back.out(2)" }, 2.3);
+    tl.to("#rv-s1", { x: -900, duration: 0.22, ease: "power3.in" }, 4.38);
+    // étape 2 : le formulaire se remplit, puis on envoie
+    tl.fromTo("#rv-s2", { x: 900 }, { x: 0, duration: 0.4, ease: "expo.out" }, 4.6);
+    tl.fromTo("#rv-fv0", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, 5.05);
+    tl.fromTo("#rv-fv1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, 5.37);
+    tl.fromTo("#rv-fv2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, 5.69);
+    tl.fromTo("#rv-fv3", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.18, ease: "power2.out" }, 6.01);
+    tl.fromTo("#rv-btn", { scale: 1 }, { scale: 0.93, duration: 0.1, ease: "power2.in" }, 6.85);
+    tl.to("#rv-btn", { scale: 1, backgroundColor: "#D9F24A", color: "#071C3D", duration: 0.25, ease: "back.out(2)" }, 6.95);
+    tl.to("#rv-s2", { x: -900, duration: 0.22, ease: "power3.in" }, 7.18);
+    // étape 3 : le message part, la réponse confirme
+    tl.fromTo("#rv-s3", { x: 900 }, { x: 0, duration: 0.4, ease: "expo.out" }, 7.4);
+    tl.fromTo("#rv-num", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 7.65);
+    tl.fromTo("#rv-b1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 8.2);
+    tl.fromTo("#rv-b2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 9.8);
+    window.__timelines["rv"] = tl;
+  </script>
+</template>

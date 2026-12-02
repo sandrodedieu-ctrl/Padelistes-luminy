@@ -26,7 +26,8 @@
     .bubble b { display: block; font-size: 28px; color: #1656B8; margin-bottom: 4px; }
     #s11-q { right: 192px; top: 320px; background: #D9F24A; color: #071C3D; border-top-right-radius: 8px; }
     #s11-r1 { left: 120px; top: 560px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
-    #s11-r2 { left: 120px; top: 700px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
+    #s11-r2 { left: 120px; top: 730px; background: #F4F7FB; color: #071C3D; border-top-left-radius: 8px; }
+    #s11-ok { left: 120px; top: 1080px; background: #071C3D; color: #D9F24A; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 40px; text-transform: uppercase; }
   </style>
   <div id="root" data-composition-id="s11" data-width="1080" data-height="1920">
     <div id="s11-cam"><div id="s11-punch"><div id="s11-hit"><div id="s11-push">
@@ -35,21 +36,23 @@
     <div id="s11-ui" class="ui">
 
     </div>
-    <div id="s11-q" class="clip bubble" data-start="0" data-duration="2"><span class="in">Qui est chaud jeudi 18h ? Il manque 2 joueurs !</span></div>
-    <div id="s11-r1" class="clip bubble" data-start="0.1" data-duration="1.9"><span class="in"><b>Inès</b>Moi ! Je suis dispo</span></div>
-    <div id="s11-r2" class="clip bubble" data-start="0.6" data-duration="1.4"><span class="in"><b>Tom</b>Go, j'arrive !</span></div>
+    <div id="s11-q" class="clip bubble" data-start="0" data-duration="2.85"><span class="in">Qui est chaud jeudi midi ? On cherche 2 joueurs de notre niveau !</span></div>
+    <div id="s11-r1" class="clip bubble" data-start="0.1" data-duration="2.75"><span class="in"><b>Inès</b>Moi ! Même niveau</span></div>
+    <div id="s11-r2" class="clip bubble" data-start="0.6" data-duration="2.25"><span class="in"><b>Tom</b>Go, j'arrive !</span></div>
+    <div id="s11-ok" class="clip bubble" data-start="1.05" data-duration="1.8"><span class="in">2 joueurs, même niveau ✓</span></div>
     <div id="s11-dim" class="dim"></div>
     <div id="s11-wipe" class="wipe"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.set("#s11-wipe", { x: 0 }, 0);
-    tl.fromTo("#s11-push", { scale: 1.7, x: 0, y: 0 }, { scale: 1.8, x: 10, y: 0, duration: 2.0, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s11-push", { scale: 1.7, x: 0, y: 0 }, { scale: 1.85, x: 10, y: 0, duration: 2.85, ease: "power1.inOut" }, 0);
     tl.fromTo("#s11-wipe", { x: 0 }, { x: 1120, duration: 0.32, ease: "expo.out" }, 0);
-    tl.to(["#s11-cam", "#s11-ui"], { y: -900, duration: 0.2, ease: "power3.in" }, 1.8);
+    tl.to(["#s11-cam", "#s11-ui"], { y: -900, duration: 0.2, ease: "power3.in" }, 2.65);
     tl.fromTo("#s11-q", { y: -60 }, { y: 0, duration: 0.4, ease: "expo.out" }, 0);
     tl.fromTo("#s11-r1 .in", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.1);
     tl.fromTo("#s11-r2 .in", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.6);
+    tl.fromTo("#s11-ok .in", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 1.05);
     window.__timelines["s11"] = tl;
   </script>
 </template>

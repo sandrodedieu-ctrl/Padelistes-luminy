@@ -18,20 +18,20 @@
   <div id="root" data-composition-id="s16" data-width="1080" data-height="1920">
     <div id="s16-all">
       <div id="s16-bg"><img src="assets/img/fin-joueurs.png" alt="" /></div>
-      <div id="s16-logo" class="clip" data-start="0.3" data-duration="8.3"><img src="assets/img/logo-blanc.png" alt="Les Padelistes de Luminy" /></div>
-      <div id="s16-cta" class="clip" data-start="2.25" data-duration="6.35"><span class="in"><span class="w">On</span><span class="w">se</span><span class="w">voit</span><span class="w">sur</span><span class="w">le</span><span class="w">terrain</span><span class="w">?</span></span></div>
-      <div id="s16-ig" class="clip" data-start="3.2" data-duration="5.4"><span class="in">@les.padelistes.de.luminy</span></div>
-      <div id="s16-info" class="clip" data-start="3.5" data-duration="5.1"><span class="in">Adhésion 12 €/an · Groupe WhatsApp</span></div>
+      <div id="s16-logo" class="clip" data-start="0.3" data-duration="5.3"><img src="assets/img/logo-blanc.png" alt="Les Padelistes de Luminy" /></div>
+      <div id="s16-cta" class="clip" data-start="1.95" data-duration="3.65"><span class="in"><span class="w">On</span><span class="w">se</span><span class="w">voit</span><span class="w">sur</span><span class="w">le</span><span class="w">terrain</span><span class="w">?</span></span></div>
+      <div id="s16-ig" class="clip" data-start="2.8" data-duration="2.8"><span class="in">@les.padelistes.de.luminy</span></div>
+      <div id="s16-info" class="clip" data-start="3.1" data-duration="2.5"><span class="in">Adhésion 12 €/an · Groupe WhatsApp</span></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s16-all", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
-    tl.fromTo("#s16-bg", { scale: 1 }, { scale: 1.06, duration: 8.6, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s16-bg", { scale: 1 }, { scale: 1.06, duration: 5.6, ease: "power1.inOut" }, 0);
     tl.fromTo("#s16-logo img", { opacity: 0, scale: 0.8, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.3);
-    tl.fromTo("#s16-cta .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" }, 2.25);
-    tl.fromTo("#s16-ig .in", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 3.2);
-    tl.fromTo("#s16-info .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 3.5);
+    tl.fromTo("#s16-cta .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" }, 1.95);
+    tl.fromTo("#s16-ig .in", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 2.8);
+    tl.fromTo("#s16-info .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 3.1);
     window.__timelines["s16"] = tl;
   </script>
 </template>

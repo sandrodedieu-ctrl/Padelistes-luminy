@@ -27,10 +27,10 @@
       <img id="s13-img" src="assets/img/13-smash.png" alt="" />
     </div></div></div></div>
     <div id="s13-ui" class="ui">
-      <div id="s13-t" class="clip hero" data-start="0.1" data-duration="2.1"><span class="in">7 €</span></div>
-      <div id="s13-a" class="clip accent" data-start="0.35" data-duration="1.85"><span class="in"><span class="w">la</span><span class="w">partie</span></span></div>
-      <div id="s13-k" class="clip kicker" data-start="0.6" data-duration="1.6"><span class="in">en heures creuses</span></div>
-      <div id="s13-p" class="clip badge" data-start="1.5" data-duration="0.7"><span class="in">Matériel offert</span></div>
+      <div id="s13-t" class="clip hero" data-start="0.25" data-duration="1.9"><span class="in">7 €</span></div>
+      <div id="s13-a" class="clip accent" data-start="0.5" data-duration="1.65"><span class="in"><span class="w">la</span><span class="w">partie</span></span></div>
+      <div id="s13-k" class="clip kicker" data-start="0.75" data-duration="1.4"><span class="in">en heures creuses</span></div>
+      <div id="s13-p" class="clip badge" data-start="1.56" data-duration="0.59"><span class="in">Matériel offert</span></div>
     </div>
     <div id="s13-dim" class="dim"></div>
     <div id="s13-wipe" class="wipe"></div>
@@ -38,13 +38,13 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.set("#s13-wipe", { x: -1120 }, 0);
-    tl.fromTo("#s13-push", { scale: 1.85, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 2.2, ease: "power1.inOut" }, 0);
-    tl.fromTo("#s13-t .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.1);
-    tl.fromTo("#s13-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.35);
-    tl.fromTo("#s13-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.6);
-    tl.fromTo("#s13-p .in", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "expo.out" }, 1.5);
+    tl.fromTo("#s13-push", { scale: 1.85, x: 0, y: 0 }, { scale: 1.65, x: 0, y: 0, duration: 2.15, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s13-t .in", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.25);
+    tl.fromTo("#s13-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.5);
+    tl.fromTo("#s13-k .in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.75);
+    tl.fromTo("#s13-p .in", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "expo.out" }, 1.56);
     tl.fromTo("#s13-punch", { scale: 1.14 }, { scale: 1, duration: 0.22, ease: "expo.out" }, 0);
-    tl.to(["#s13-cam", "#s13-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 2.0);
+    tl.to(["#s13-cam", "#s13-ui"], { x: -900, duration: 0.2, ease: "power3.in" }, 1.95);
     window.__timelines["s13"] = tl;
   </script>
 </template>
