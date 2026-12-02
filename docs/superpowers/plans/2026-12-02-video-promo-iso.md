@@ -30,4 +30,4 @@
 - [x] **3. Son** — musique et bruitages repris du projet FLORA « vidéo groupe WhatsApp ».
 - [x] **4. Scènes** — `s01`…`s16` + `balle.html` (balle qui relie les transitions). Scènes image générées par `scenes.py`/`gen.py` (scratch), scènes spéciales écrites à la main : `s09` (écran partagé), `s10` (téléphone), `s15` (carte membre), `s16` (fin).
 - [x] **5. Vérification** — `npx hyperframes check` : OK (lint, runtime, layout, motion, audio).
-- [ ] **6. Rendu** — `npx hyperframes render -o renders/padelistes-luminy-promo.mp4`, puis contrôle durée/son.
+- [x] **6. Rendu** — `npx hyperframes render -o renders/padelistes-luminy-promo.mp4` (50,0 s, 1080×1920, 30 i/s, -17,9 LUFS), plus une version allégée `-web.mp4` (21 Mo) pour Insta/WhatsApp.
