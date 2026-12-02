@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Archivo Wide"; src: url("assets/fonts/archivo-wide.woff2") format("woff2"); font-weight: 800 900; font-stretch: 125%; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #071C3D; }
+    .ui { position: absolute; left: 120px; top: 300px; width: 780px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ui > .clip { position: relative; }
+    .in { display: inline-block; transform-origin: 0% 60%; }
+    .w { display: inline-block; margin-right: 0.22em; }
+    .kicker { font-family: "Instrument Serif", serif; font-style: italic; font-size: 54px; line-height: 1; color: #B4C2DA; text-shadow: 0 3px 14px rgba(3,10,24,.85); }
+    .title { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 84px; line-height: .95; color: #F4F7FB; text-transform: uppercase; text-shadow: 0 4px 22px rgba(3,10,24,.9); }
+    .hero { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 128px; line-height: .92; color: #D9F24A; text-transform: uppercase; text-shadow: 0 6px 30px rgba(3,10,24,.9); }
+    .accent { font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 800; font-size: 58px; line-height: 1.02; color: #D9F24A; text-transform: uppercase; text-shadow: 0 4px 20px rgba(3,10,24,.95); }
+    .sub { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; line-height: 1.05; color: #F4F7FB; text-shadow: 0 3px 16px rgba(3,10,24,.95); }
+    .badge { margin-top: 18px; }
+    .badge .in { background: #D9F24A; color: #071C3D; font-family: "Archivo Wide", sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; text-transform: uppercase; padding: 18px 30px 16px; border-radius: 999px; box-shadow: 0 12px 40px rgba(3,10,24,.55); transform-origin: 50% 50%; }
+    .wipe { position: absolute; inset: 0; background: #D9F24A; z-index: 30; }
+    .dim { position: absolute; inset: 0; background: #030A18; opacity: 0; z-index: 29; }
+
+    #p06-cam, #p06-punch, #p06-hit, #p06-push { position: absolute; inset: 0; }
+    #p06-push { transform-origin: 55% 50%; }
+    #p06-punch, #p06-hit { transform-origin: 50% 50%; }
+    #p06-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+  <div id="root" data-composition-id="p06" data-width="1080" data-height="1920">
+    <div id="p06-cam"><div id="p06-punch"><div id="p06-hit"><div id="p06-push">
+      <img id="p06-img" src="assets/img/07-raquette.png" alt="" />
+    </div></div></div></div>
+    <div id="p06-ui" class="ui">
+      <div id="p06-t" class="clip title" data-start="0.19" data-duration="2.21"><span class="in"><span class="w">La</span><span class="w">raquette</span><span class="w">?</span></span></div>
+      <div id="p06-a" class="clip accent" data-start="0.82" data-duration="1.58"><span class="in"><span class="w">On</span><span class="w">te</span><span class="w">la</span><span class="w">prête</span></span></div>
+      <div id="p06-p" class="clip badge" data-start="1.05" data-duration="1.35"><span class="in">Matériel offert</span></div>
+    </div>
+    <div id="p06-dim" class="dim"></div>
+    <div id="p06-wipe" class="wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#p06-wipe", { x: -1120 }, 0);
+    tl.fromTo("#p06-push", { scale: 1.7, x: 0, y: 0 }, { scale: 1.85, x: -15, y: 0, duration: 2.4, ease: "power1.inOut" }, 0);
+    tl.fromTo("#p06-t .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.19);
+    tl.fromTo("#p06-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out" }, 0.82);
+    tl.fromTo("#p06-p .in", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "expo.out" }, 1.05);
+    tl.fromTo(["#p06-cam", "#p06-ui"], { x: 900 }, { x: 0, duration: 0.32, ease: "expo.out" }, 0);
+    tl.to("#p06-dim", { opacity: 0.45, duration: 0.1, ease: "none" }, 2.3);
+    window.__timelines["p06"] = tl;
+  </script>
+</template>
